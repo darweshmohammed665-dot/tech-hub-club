@@ -2444,6 +2444,52 @@ html[data-accent] .brand-logo-wrap{border-color:var(--teal)!important;box-shadow
 @keyframes thcPopIn{from{opacity:0;transform:scale(.82) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes thcDraw{to{stroke-dashoffset:0}}
 @keyframes thcSpark{0%{opacity:0;transform:rotate(calc(var(--i) * 45deg)) translateY(-10px) scale(.5)}40%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--i) * 45deg)) translateY(-48px) scale(.2)}}
+
+/* High-Craft Front-End: Cursor Spotlight, Staggered Blur-Reveal, Shimmer & Floating Hero */
+.thc-spotlight{position:fixed;top:0;left:0;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,var(--surface-soft) 0%,transparent 68%);pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s ease;will-change:transform}
+
+.thc-anim{opacity:0;transform:translateY(22px) scale(.98);filter:blur(5px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1),filter .55s ease,box-shadow .28s ease,border-color .25s ease}
+.thc-anim.thc-in{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+
+.hero-text>*{animation:thcHeroUp .7s cubic-bezier(.22,1,.36,1) backwards}
+.hero-text>*:nth-child(1){animation-delay:.05s}
+.hero-text>*:nth-child(2){animation-delay:.13s}
+.hero-text>*:nth-child(3){animation-delay:.21s}
+.hero-text>*:nth-child(4){animation-delay:.29s}
+.hero-text>*:nth-child(5){animation-delay:.37s}
+.hero-text>*:nth-child(6){animation-delay:.45s}
+@keyframes thcHeroUp{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+
+html[data-accent] .hero-title .brand-highlight{background-size:200% auto;animation:thcShimmer 5s linear infinite}
+@keyframes thcShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.hero-media-frame{transition:transform .25s ease,box-shadow .3s ease}
+.floating-badge-top{animation:thcFloatA 4.5s ease-in-out infinite}
+.floating-badge-bottom{animation:thcFloatB 5.2s ease-in-out infinite}
+@keyframes thcFloatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes thcFloatB{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* Mobile-First Eye-Catching Animations (Touch, Ambient Glow & Scroll-Focus) */
+body::before{animation:thcBgGlowA 11s ease-in-out infinite alternate}
+body::after{animation:thcBgGlowB 13s ease-in-out infinite alternate}
+@keyframes thcBgGlowA{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(28px,24px,0) scale(1.12)}}
+@keyframes thcBgGlowB{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-26px,20px,0) scale(1.1)}}
+
+@media (max-width:780px){
+  .thc-anim{transform:translateY(16px) scale(.98);transition-duration:.48s}
+  .strip-card:active,.event-card:active,.member-card:active,.stat-card:active{transform:scale(.97);transition:transform .12s ease}
+  .strip-card.thc-mobile-focus,.event-card.thc-mobile-focus,.member-card.thc-mobile-focus{border-color:var(--border-strong);box-shadow:0 12px 30px var(--border-strong)}
+  .strip-card.thc-mobile-focus::after,.event-card.thc-mobile-focus::after{inset-inline-start:140%}
+  .bottom-nav a{transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s ease,color .2s ease}
+  .bottom-nav a:active{transform:scale(.92)}
+  .bottom-nav a.active{transform:translateY(-2px);box-shadow:0 6px 16px var(--border-strong)}
+  .hero-media-frame{animation:thcMobileHero 6s ease-in-out infinite}
+  @keyframes thcMobileHero{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .thc-anim,.hero-text>*,.floating-badge-top,.floating-badge-bottom,body::before,body::after,.hero-media-frame{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
 html[data-accent] .hero-title .brand-highlight{background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-accent] .hero-title .brand-highlight::after{background:var(--theme-gradient,linear-gradient(90deg,var(--teal),var(--yellow)))}
 html[data-accent] .btn-primary,html[data-accent] .btn-yellow{background:var(--theme-gradient,var(--yellow));color:#fff;border:none;box-shadow:0 10px 26px var(--border-strong)}

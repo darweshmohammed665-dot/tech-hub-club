@@ -321,4 +321,103 @@
       }, 1700);
     }
   };
+
+  // 4. High-Craft Front-End: Ambient Cursor Spotlight + 3D Card Tilt + Staggered Reveals + Stat Counters
+  if (window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+    var spot = document.createElement("div");
+    spot.className = "thc-spotlight";
+    document.body.appendChild(spot);
+    var rafSpot = false;
+    var sx = -999, sy = -999;
+    window.addEventListener("mousemove", function (e) {
+      sx = e.clientX;
+      sy = e.clientY;
+      if (!rafSpot) {
+        rafSpot = true;
+        requestAnimationFrame(function () {
+          spot.style.transform = "translate3d(" + (sx - 220) + "px," + (sy - 220) + "px,0)";
+          spot.style.opacity = "1";
+          rafSpot = false;
+        });
+      }
+    }, { passive: true });
+    document.addEventListener("mouseleave", function () { spot.style.opacity = "0"; });
+
+    // Subtle 3D tilt on cards & hero frame
+    document.addEventListener("mousemove", function (e) {
+      var card = e.target.closest(".strip-card, .event-card, .hero-media-frame");
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      var tilt = card.classList.contains("hero-media-frame") ? 6 : 8;
+      card.style.transform = "perspective(900px) rotateX(" + (-y * tilt).toFixed(2) + "deg) rotateY(" + (x * tilt).toFixed(2) + "deg) translateY(-4px)";
+    }, { passive: true });
+
+    document.addEventListener("mouseout", function (e) {
+      var card = e.target.closest(".strip-card, .event-card, .hero-media-frame");
+      if (card && !card.contains(e.relatedTarget)) {
+        card.style.transform = "";
+      }
+    });
+  }
+
+  // Staggered scroll reveal for all cards & sections
+  var animTargets = document.querySelectorAll(".strip-card, .event-card, .member-card, .stat-card, .section-head");
+  if ("IntersectionObserver" in window && animTargets.length) {
+    var staggerObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("thc-in");
+          staggerObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+    animTargets.forEach(function (el, idx) {
+      el.classList.add("thc-anim");
+      el.style.transitionDelay = Math.min((idx % 6) * 70, 350) + "ms";
+      staggerObs.observe(el);
+    });
+  }
+
+  // Animated count-up for numeric stats
+  var stats = document.querySelectorAll(".stat-num");
+  if ("IntersectionObserver" in window && stats.length) {
+    var statObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var raw = el.textContent.trim();
+        var num = parseInt(raw.replace(/[^\d]/g, ""), 10);
+        if (!isNaN(num) && num > 0 && num < 100000) {
+          var suffix = raw.replace(/[\d,.\s]/g, "");
+          var start = performance.now();
+          var dur = 900;
+          function tick(now) {
+            var p = Math.min(1, (now - start) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(num * eased) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+        statObs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    stats.forEach(function (s) { statObs.observe(s); });
+  }
+
+  // 5. Mobile Eye-Catching Animations: Scroll-Centered Card Glow + Touch Spring
+  if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+    var touchCards = document.querySelectorAll(".strip-card, .event-card, .member-card, .stat-card");
+    if ("IntersectionObserver" in window && touchCards.length) {
+      var focusObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          entry.target.classList.toggle("thc-mobile-focus", entry.isIntersecting);
+        });
+      }, { threshold: 0.65, rootMargin: "-12% 0px -18% 0px" });
+      touchCards.forEach(function (c) { focusObs.observe(c); });
+    }
+  }
 })();
