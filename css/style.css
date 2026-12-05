@@ -2270,3 +2270,18 @@ html[data-theme="dark"] .site-header{background:rgba(8,63,68,.55)!important;bord
   .brand-logo{width:42px!important;height:42px!important}
   .brand-en{font-size:1rem}
 }
+
+@media (max-width:780px){
+  .header-inner{flex-wrap:nowrap!important;gap:6px!important;padding-top:6px;padding-bottom:6px}
+  .brand{gap:7px!important}
+  .brand-logo-wrap{width:38px!important;height:38px!important;padding:2px!important}
+  .brand-logo{width:34px!important;height:34px!important}
+  .brand-name,.brand-en{font-size:.92rem!important}
+  .header-actions{gap:6px!important}
+  .theme-toggle{width:34px!important;height:34px!important}
+  #navLogin{padding:7px 12px!important;font-size:.82rem!important}
+  .nav-toggle{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+  .user-btn{padding:3px 9px 3px 4px!important}
+  .user-btn .user-name{max-width:56px!important;font-size:.82rem!important}
+  .user-avatar{width:26px!important;height:26px!important}
+}
