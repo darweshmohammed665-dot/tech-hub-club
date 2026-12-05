@@ -2,7 +2,6 @@
 import { auth, db } from "./firebase-config.js";
 import {
   signInWithEmailAndPassword,
-  signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
   GoogleAuthProvider,
@@ -145,7 +144,7 @@ if (btnGoogle) {
       isLoggingIn = true;
       say("Ø¨Ù†ÙØªØ­ Ù†Ø§ÙØ°Ø© Google...");
       await applyPersistence();
-      let cred; try { cred = await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { if (e && (e.code === "auth/popup-blocked" || e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request")) { say("المتصفح منع النافذة المنبثقة — هنكمل تسجيل الدخول في نفس الصفحة..."); await signInWithRedirect(auth, new GoogleAuthProvider()); return; } throw e; }
+      await signInWithRedirect(auth, new GoogleAuthProvider()); return;
       await ensureStudentDocs(cred.user);
       say("ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¨Ù€ Google â€” Ø£Ù‡Ù„Ø§Ù‹ Ø¨ÙŠÙƒ");
       location.href = "index.html";
@@ -259,5 +258,6 @@ if (btnFace) {
     await biometricUnlock();
   });
 }
+
 
 

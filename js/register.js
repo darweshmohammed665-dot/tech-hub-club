@@ -7,7 +7,6 @@ import { auth, db } from "./firebase-config.js";
 import {
   createUserWithEmailAndPassword,
   sendEmailVerification,
-  signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
   GoogleAuthProvider,
@@ -164,7 +163,7 @@ if (googleBtn) {
   googleBtn.addEventListener("click", async () => {
     try {
       say("بنفتح نافذة Google...");
-      let cred; try { cred = await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { if (e && (e.code === "auth/popup-blocked" || e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request")) { say("المتصفح منع النافذة المنبثقة — هنكمل تسجيل الدخول في نفس الصفحة..."); await signInWithRedirect(auth, new GoogleAuthProvider()); return; } throw e; }
+      await signInWithRedirect(auth, new GoogleAuthProvider()); return;
       await saveStudentDocs(cred.user, {
         name: cred.user.displayName || "",
         email: cred.user.email || "",
@@ -178,6 +177,7 @@ if (googleBtn) {
     }
   });
 }
+
 
 
 
