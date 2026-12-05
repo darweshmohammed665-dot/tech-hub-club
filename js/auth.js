@@ -2,6 +2,7 @@
 import { auth, db } from "./firebase-config.js";
 import {
   signInWithEmailAndPassword,
+  signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
   GoogleAuthProvider,
@@ -258,6 +259,7 @@ if (btnFace) {
     await biometricUnlock();
   });
 }
+
 
 
 

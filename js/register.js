@@ -7,6 +7,7 @@ import { auth, db } from "./firebase-config.js";
 import {
   createUserWithEmailAndPassword,
   sendEmailVerification,
+  signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
   GoogleAuthProvider,
@@ -177,6 +178,7 @@ if (googleBtn) {
     }
   });
 }
+
 
 
 
