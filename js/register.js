@@ -8,6 +8,8 @@ import {
   createUserWithEmailAndPassword,
   sendEmailVerification,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   GoogleAuthProvider,
   updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -155,12 +157,14 @@ form.addEventListener("submit", async e => {
 });
 
 // إنشاء حساب بـ Google
+getRedirectResult(auth).then(async (cred) => { if (cred && cred.user) { await saveStudentDocs(cred.user, { name: cred.user.displayName || "", email: cred.user.email || "", phone: "", track: field("track") }); await finish(cred.user); } }).catch(() => {});
+
 const googleBtn = document.getElementById("googleBtn");
 if (googleBtn) {
   googleBtn.addEventListener("click", async () => {
     try {
       say("بنفتح نافذة Google...");
-      const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+      let cred; try { cred = await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { if (e && (e.code === "auth/popup-blocked" || e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request")) { say("المتصفح منع النافذة المنبثقة — هنكمل تسجيل الدخول في نفس الصفحة..."); await signInWithRedirect(auth, new GoogleAuthProvider()); return; } throw e; }
       await saveStudentDocs(cred.user, {
         name: cred.user.displayName || "",
         email: cred.user.email || "",
@@ -174,4 +178,6 @@ if (googleBtn) {
     }
   });
 }
+
+
 
