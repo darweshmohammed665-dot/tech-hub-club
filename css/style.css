@@ -2211,3 +2211,29 @@ img{max-width:100%}
   .quick-actions{grid-template-columns:1fr!important}
   .user-btn .user-name{max-width:64px}
 }
+
+@media (max-width:760px){
+  .header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .brand{order:1}
+  .header-end,.header-actions{order:2;margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+  .nav-toggle{order:3}
+  .main-nav{order:4}
+  .btn-login,#navLogin{padding:9px 16px!important;font-size:.92rem!important;white-space:nowrap}
+  .theme-toggle{width:40px;height:40px;flex:0 0 auto}
+  .hero-visual{position:relative}
+  .floating-badge{width:auto!important;max-width:62%;font-size:.8rem!important;padding:7px 12px!important;border-radius:999px!important;box-shadow:0 8px 20px rgba(8,63,68,.18)}
+  .floating-badge-top{top:10px;inset-inline-start:10px}
+  .floating-badge-bottom{bottom:10px;inset-inline-end:10px}
+  .floating-badge .badge-icon{width:26px;height:26px}
+  .hero-slides{aspect-ratio:16/11;min-height:230px}
+  .hero-title{font-size:1.8rem!important;line-height:1.3}
+  .hero-badge{font-size:.85rem}
+  .hero-btns{flex-direction:row;gap:10px}
+  .hero-btns .btn{flex:1;padding:13px 8px;font-size:.95rem}
+}
+@media (max-width:420px){
+  .brand-en{font-size:.95rem}
+  .btn-login,#navLogin{padding:8px 12px!important;font-size:.85rem!important}
+  .hero-title{font-size:1.6rem!important}
+  .floating-badge{max-width:70%}
+}
