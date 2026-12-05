@@ -2214,10 +2214,11 @@ html[data-theme="dark"] .info-ico {
   .floating-badge-bottom { bottom: 8px; }
 }
 
-/* Logo visibility 2026-12-05 */
-.brand-logo{width:58px!important;height:58px!important;border-radius:50%;object-fit:cover;background:#fff;border:2.5px solid #f5bc35;box-shadow:0 4px 14px rgba(14,124,134,.35);padding:2px}
+/* Logo visibility & clean 1:1 framing */
 .brand{gap:12px}
-@media (max-width:760px){.brand-logo{width:50px!important;height:50px!important}}
+.brand-logo-wrap{width:48px!important;height:48px!important;aspect-ratio:1/1;border-radius:50%!important;background:#ffffff!important;padding:4px!important;border:2px solid var(--teal);box-shadow:0 4px 14px var(--border-strong);display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;overflow:hidden}
+.brand-logo{width:100%!important;height:100%!important;object-fit:contain!important;border:none!important;border-radius:50%;background:transparent!important;box-shadow:none!important;padding:0!important;display:block}
+@media (max-width:760px){.brand-logo-wrap{width:42px!important;height:42px!important;padding:3px!important}}
 
 /* Hero animated sequence 2026-12-05 */
 .hero-slides{position:relative;width:100%;height:100%;min-height:340px;overflow:hidden;border-radius:inherit}
@@ -2328,16 +2329,15 @@ html[data-theme="dark"] .site-header{background:rgba(8,63,68,.55)!important;bord
 @media (max-width:780px){
   .main-nav{display:none}
   .main-nav.open{display:flex;flex-direction:column;align-items:stretch;text-align:center}
-  .brand-logo{width:42px!important;height:42px!important}
   .brand-en{font-size:1rem}
 }
 
 /* Mobile single-row header v32 2026-12-05 */
 @media (max-width:780px){
   .header-inner{flex-wrap:nowrap!important;gap:6px!important;padding-top:6px;padding-bottom:6px}
-  .brand{gap:7px!important}
-  .brand-logo-wrap{width:38px!important;height:38px!important;padding:2px!important}
-  .brand-logo{width:34px!important;height:34px!important}
+  .brand{gap:8px!important}
+  .brand-logo-wrap{width:40px!important;height:40px!important;padding:3px!important}
+  .brand-logo{width:100%!important;height:100%!important}
   .brand-name,.brand-en{font-size:.92rem!important}
   .header-actions{gap:6px!important}
   .theme-toggle{width:34px!important;height:34px!important}
@@ -2409,7 +2409,7 @@ html[data-accent][data-theme="dark"] body::after{opacity:.32}
 html[data-accent] .site-header{background:var(--surface-glass)!important;border-bottom-color:var(--border)!important}
 html[data-accent] .bottom-nav{background:var(--surface-glass);border-color:var(--border)}
 html[data-accent] .brand-name,html[data-accent] .section-title .accent{color:var(--teal)}
-html[data-accent] .brand-logo{border-color:var(--teal)!important;box-shadow:0 4px 16px var(--border-strong)!important}
+html[data-accent] .brand-logo-wrap{border-color:var(--teal)!important;box-shadow:0 4px 16px var(--border-strong)!important}
 
 /* Micro-Interactions: Scroll Bar, Toast, Card Sheen & Animated Checkmark Celebration */
 .thc-scroll-bar{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--theme-gradient,linear-gradient(90deg,var(--teal),var(--yellow)));z-index:999;pointer-events:none;transition:width .1s linear;box-shadow:0 0 10px var(--border-strong)}
