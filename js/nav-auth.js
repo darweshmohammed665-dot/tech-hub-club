@@ -111,3 +111,32 @@ onAuthStateChanged(auth, async user => {
   }
 });
 
+
+// Quick sheet user card + logout bridge
+document.addEventListener("thc:logout", async () => {
+  try { await signOut(auth); } catch (e) {}
+  localStorage.removeItem("thc_user_card");
+  location.href = "index.html";
+});
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    localStorage.removeItem("thc_user_card");
+    document.dispatchEvent(new CustomEvent("thc:user", { detail: null }));
+    return;
+  }
+  let role = "عضو";
+  try {
+    if (ADMIN_EMAILS.includes(user.email)) role = "أدمن";
+    else {
+      const adm = await getDoc(doc(db, "admins", user.uid));
+      if (adm.exists()) role = "أدمن";
+      else {
+        const card = await getDoc(doc(db, "members_public", user.uid));
+        if (card.exists() && card.data().role) role = card.data().role;
+      }
+    }
+  } catch (e) {}
+  const detail = { name: user.displayName || (user.email ? user.email.split("@")[0] : "حسابي"), email: user.email || "", role };
+  localStorage.setItem("thc_user_card", JSON.stringify(detail));
+  document.dispatchEvent(new CustomEvent("thc:user", { detail }));
+});
