@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إضافة فعالية | Tech Hub Club</title>
+  <link rel="stylesheet" href="css/style.css?v=28">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-logo-wrap">
+        <img src="assets/club-logo.png" alt="Tech Hub Club" class="brand-logo">
+      </span>
+      <span class="brand-name brand-en">Tech Hub Club</span>
+    </a>
+    <button id="navToggle" class="nav-toggle" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="index.html#news">الأخبار</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="about.html">عن النادي</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="الوضع الليلي"></button>
+      <a id="navLogin" class="btn btn-primary btn-small" href="login.html">تسجيل الدخول</a>
+    </div>
+  </div>
+</header>
+
+<main class="container container-narrow section">
+  <div class="dash-head">
+    <div>
+      <h1 class="section-title">إضافة فعالية جديدة</h1>
+      <p class="muted">الصفحة دي للأدمن والمنظمين. الفعالية اللي هتضيفها هتظهر فورًا في صفحة الفعاليات.</p>
+    </div>
+    <a class="btn btn-outline btn-small" href="dashboard.html">← رجوع للوحة التحكم</a>
+  </div>
+
+  <form id="add-event-form" class="form-card" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label for="ae-title">عنوان الفعالية</label>
+        <input id="ae-title" type="text" name="title" required minlength="3" placeholder="مثال: أساسيات HTML">
+      </div>
+      <div class="field">
+        <label for="ae-cat">التصنيف</label>
+        <select id="ae-cat" name="category" required>
+          <option value="">اختر التصنيف</option>
+          <option value="ورش عمل">ورش عمل</option>
+          <option value="مسابقات">مسابقات</option>
+          <option value="لقاءات">لقاءات</option>
+          <option value="تدريب">تدريب</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ae-date">التاريخ والوقت</label>
+        <input id="ae-date" type="datetime-local" name="date" required>
+      </div>
+      <div class="field">
+        <label for="ae-location">المكان</label>
+        <input id="ae-location" type="text" name="location" placeholder="مثال: مبنى تكنولوجيا المعلومات — قاعة 3">
+      </div>
+      <div class="field">
+        <label for="ae-seats">عدد المقاعد</label>
+        <input id="ae-seats" type="number" name="seats" min="1" value="30" required>
+      </div>
+      <div class="field">
+        <label for="ae-image">رابط صورة (اختياري)</label>
+        <input id="ae-image" type="url" name="imageUrl" dir="ltr" placeholder="https://...">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="ae-desc">وصف الفعالية</label>
+      <textarea id="ae-desc" name="description" rows="4" placeholder="اكتب وصفًا مختصرًا: الفعالية عن إيه؟ ومين يقدر يحضر؟"></textarea>
+    </div>
+
+    <label class="check-label" for="ae-featured">
+      <input id="ae-featured" type="checkbox" name="featured">
+      <span>تمييز كفعالية رئيسية</span>
+    </label>
+
+    <button id="addEventBtn" class="btn btn-primary" type="submit">إضافة الفعالية</button>
+    <p id="add-event-msg" class="form-msg" role="status"></p>
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo-box">
+        <img src="assets/club-logo.png" alt="Tech Hub Club">
+      </span>
+      <p class="footer-copy">Tech Hub Club — نادي التكنولوجيا بجامعة برج العرب التكنولوجية</p>
+    </div>
+    <nav class="footer-links" aria-label="روابط سريعة">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="about.html">عن النادي</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js?v=4"></script>
+<script type="module" src="js/nav-auth.js?v=8"></script>
+<script type="module" src="js/add-event.js?v=2"></script>
+</body>
+</html>
+
+
+
+
+

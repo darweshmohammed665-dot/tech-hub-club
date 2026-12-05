@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الفعاليات | Tech Hub Club</title>
+  <link rel="stylesheet" href="css/style.css?v=28">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-logo-wrap">
+        <img src="assets/club-logo.png" alt="Tech Hub Club" class="brand-logo">
+      </span>
+      <span class="brand-name brand-en">Tech Hub Club</span>
+    </a>
+    <button id="navToggle" class="nav-toggle" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html" class="nav-active" aria-current="page">الفعاليات</a>
+      <a href="index.html#news">الأخبار</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="about.html">عن النادي</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="الوضع الليلي"></button>
+      <a id="navLogin" class="btn btn-primary btn-small" href="login.html">تسجيل الدخول</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero container">
+    <p class="kicker">الأنشطة والورش</p>
+    <h1>فعاليات النادي</h1>
+    <p>كل الفعاليات الحقيقية اللي ضافها الأدمن والمنظمون، مرتبة من الأقرب للأبعد.</p>
+    <input id="search" class="search-big" type="search" placeholder="ابحث عن فعالية بالاسم أو المكان..." autocomplete="off">
+    <div class="filters" id="filters">
+      <button type="button" class="pill pill-active" data-cat="all">الكل</button>
+      <button type="button" class="pill" data-cat="ورش عمل">ورش عمل</button>
+      <button type="button" class="pill" data-cat="مسابقات">مسابقات</button>
+      <button type="button" class="pill" data-cat="لقاءات">لقاءات</button>
+      <button type="button" class="pill" data-cat="تدريب">تدريب</button>
+    </div>
+  </section>
+
+  <section class="container">
+    <div id="featured"></div>
+    <div id="events-grid" class="cards-grid">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+    <p id="empty-state" class="empty-state" hidden>لا توجد فعاليات حاليا</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo-box">
+        <img src="assets/club-logo.png" alt="Tech Hub Club">
+      </span>
+      <p class="footer-copy">Tech Hub Club — نادي التكنولوجيا بجامعة برج العرب التكنولوجية</p>
+    </div>
+    <nav class="footer-links" aria-label="روابط سريعة">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="about.html">عن النادي</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js?v=4"></script>
+<script type="module" src="js/nav-auth.js?v=8"></script>
+<script type="module" src="js/events.js?v=3"></script>
+</body>
+</html>
+
+
+
+
+

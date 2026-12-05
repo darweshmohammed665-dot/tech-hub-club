@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تواصل معنا | Tech Hub Club</title>
+  <link rel="stylesheet" href="css/style.css?v=28">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-logo-wrap">
+        <img src="assets/club-logo.png" alt="Tech Hub Club" class="brand-logo">
+      </span>
+      <span class="brand-name brand-en">Tech Hub Club</span>
+    </a>
+    <button id="navToggle" class="nav-toggle" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="index.html#news">الأخبار</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="about.html">عن النادي</a>
+      <a href="contact.html" class="nav-active" aria-current="page">تواصل معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="الوضع الليلي"></button>
+      <a id="navLogin" class="btn btn-primary btn-small" href="login.html">تسجيل الدخول</a>
+    </div>
+  </div>
+</header>
+
+<main class="container container-narrow section">
+  <section class="contact-head">
+    <p class="kicker">تواصل معنا</p>
+    <h1>عندك سؤال أو اقتراح؟</h1>
+    <p class="muted">ابعتلنا رسالتك مباشرة وهتوصل فورًا لإدارة النادي في لوحة التحكم.</p>
+  </section>
+
+  <section class="contact-info">
+    <p><span class="info-ico">✉</span> الاستفسارات والانضمام للفعاليات</p>
+    <p><span class="info-ico">💬</span> مقترحات الورش والمسابقات</p>
+  </section>
+
+  <section>
+    <form id="contact-form" class="form-card" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك" required>
+          <p class="field-error" data-for="name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" autocomplete="email" dir="ltr" placeholder="name@email.com" required>
+          <p class="field-error" data-for="email" hidden></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="subject">الموضوع</label>
+        <input id="subject" name="subject" type="text" placeholder="موضوع الرسالة">
+      </div>
+
+      <div class="field">
+        <label for="message">الرسالة</label>
+        <textarea id="message" name="message" rows="5" maxlength="1500" placeholder="اكتب رسالتك هنا" required></textarea>
+        <p class="field-error" data-for="message" hidden></p>
+      </div>
+
+      <div>
+        <button class="btn btn-yellow" type="submit">إرسال الرسالة</button>
+      </div>
+      <p id="form-success" class="form-success" role="status" hidden>وصلتنا رسالتك. هنرد عليك قريب.</p>
+      <p id="form-error" class="form-msg" role="status" hidden></p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo-box">
+        <img src="assets/club-logo.png" alt="Tech Hub Club">
+      </span>
+      <p class="footer-copy">Tech Hub Club — نادي التكنولوجيا بجامعة برج العرب التكنولوجية</p>
+    </div>
+    <nav class="footer-links" aria-label="روابط سريعة">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="about.html">عن النادي</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js?v=4"></script>
+<script type="module" src="js/nav-auth.js?v=8"></script>
+<script type="module" src="js/contact.js?v=4"></script>
+</body>
+</html>
+
+
+
+
+

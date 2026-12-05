@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الأدمن | Tech Hub Club</title>
+  <link rel="stylesheet" href="css/style.css?v=28">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-logo-wrap">
+        <img src="assets/club-logo.png" alt="Tech Hub Club" class="brand-logo">
+      </span>
+      <span class="brand-name brand-en">Tech Hub Club</span>
+    </a>
+    <button id="navToggle" class="nav-toggle" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="index.html#news">الأخبار</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="profile.html">البروفايل</a>
+      <a href="dashboard.html" class="nav-active" aria-current="page">لوحة الأدمن</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="الوضع الليلي"></button>
+      <a id="navLogin" class="btn btn-primary btn-small" href="login.html">تسجيل الدخول</a>
+    </div>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="dash-head">
+    <div>
+      <h1 class="dash-title" id="dashTitle">لوحة تحكم الأدمن</h1>
+      <p class="muted">إدارة الفعاليات، التسجيلات، الأعضاء، ورسائل التواصل — كل الأرقام حقيقية من قاعدة البيانات.</p>
+    </div>
+    <div class="dash-head-btns">
+      <button id="showEventForm" class="btn btn-primary" type="button">+ إضافة فعالية</button>
+      <button id="showNewsForm" class="btn btn-teal" type="button">+ إضافة خبر</button>
+    </div>
+  </div>
+  <p id="dashMsg" class="form-msg" role="status"></p>
+
+  <section id="dashDenied" class="empty-state" hidden>
+    <p>الصفحة دي للأدمن أو المنظمين بس. لو انت أدمن، اتأكد إن إيميلك في <code>ADMIN_EMAILS</code> أو حسابك مضاف في مجموعة <code>admins</code> في Firestore.</p>
+  </section>
+
+  <section id="dashContent" hidden>
+    <section id="eventFormWrap" class="info-card" hidden>
+      <div class="form-head">
+        <h2 class="section-title">إضافة فعالية جديدة</h2>
+        <button class="btn btn-outline btn-small" type="button" data-close="eventFormWrap">إلغاء</button>
+      </div>
+      <form id="dash-event-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ev-title">اسم الفعالية</label>
+            <input type="text" id="ev-title" required minlength="3" placeholder="مثال: أساسيات الويب">
+          </div>
+          <div class="field">
+            <label for="ev-category">التصنيف</label>
+            <select id="ev-category" required>
+              <option value="ورش عمل">ورش عمل</option>
+              <option value="مسابقات">مسابقات</option>
+              <option value="لقاءات">لقاءات</option>
+              <option value="تدريب">تدريب</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ev-date">التاريخ</label>
+            <input type="date" id="ev-date" required>
+          </div>
+          <div class="field">
+            <label for="ev-time">الموعد (اختياري)</label>
+            <input type="text" id="ev-time" placeholder="مثال: 02:00 ظهرًا">
+          </div>
+          <div class="field">
+            <label for="ev-location">المكان</label>
+            <input type="text" id="ev-location" placeholder="مثال: مدرج الكلية / أونلاين">
+          </div>
+          <div class="field">
+            <label for="ev-seats">السعة</label>
+            <input type="number" id="ev-seats" min="1" value="50" required>
+          </div>
+          <div class="field">
+            <label for="ev-color">لون البطاقة</label>
+            <select id="ev-color">
+              <option value="teal">تركوازي</option>
+              <option value="yellow">أصفر</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ev-image">رابط صورة (اختياري)</label>
+            <input type="url" id="ev-image" dir="ltr" placeholder="https://...">
+          </div>
+        </div>
+        <div class="field">
+          <label for="ev-desc">وصف الفعالية</label>
+          <textarea id="ev-desc" rows="4" placeholder="تفاصيل الفعالية والمحاور..."></textarea>
+        </div>
+        <label class="check-label" for="ev-featured">
+          <input type="checkbox" id="ev-featured">
+          <span>تمييز كفعالية رئيسية</span>
+        </label>
+        <button id="publishEventBtn" class="btn-submit-big" type="submit" style="margin-top:12px;">نشر الفعالية</button>
+        <p id="evMsg" class="form-msg" role="status"></p>
+      </form>
+    </section>
+
+    <section id="newsFormWrap" class="info-card" hidden>
+      <div class="form-head">
+        <h2 class="section-title">نشر خبر جديد</h2>
+        <button class="btn btn-outline btn-small" type="button" data-close="newsFormWrap">إلغاء</button>
+      </div>
+      <form id="dash-news-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="nw-title">عنوان الخبر</label>
+            <input type="text" id="nw-title" required minlength="3">
+          </div>
+          <div class="field">
+            <label for="nw-date">تاريخ النشر</label>
+            <input type="date" id="nw-date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="nw-summary">ملخص قصير</label>
+          <input type="text" id="nw-summary" placeholder="سطر واحد يلخص الخبر">
+        </div>
+        <div class="field">
+          <label for="nw-body">نص الخبر</label>
+          <textarea id="nw-body" rows="5" placeholder="اكتب تفاصيل الخبر..."></textarea>
+        </div>
+        <button id="publishNewsBtn" class="btn-submit-big" type="submit">نشر الخبر</button>
+        <p id="nwMsg" class="form-msg" role="status"></p>
+      </form>
+    </section>
+
+    <div class="stats-grid stats-4">
+      <div class="stat-card"><span class="stat-label">الفعاليات</span><span id="statEvents" class="stat-num">—</span></div>
+      <div class="stat-card"><span class="stat-label">التسجيلات</span><span id="statRegistrations" class="stat-num">—</span></div>
+      <div class="stat-card"><span class="stat-label">الأعضاء</span><span id="statMembers" class="stat-num">—</span></div>
+      <div class="stat-card"><span class="stat-label">رسائل التواصل</span><span id="statMessages" class="stat-num">—</span></div>
+    </div>
+
+    <div class="dash-tabs" role="tablist">
+      <button class="dash-tab active" type="button" data-tab="events">الفعاليات</button>
+      <button class="dash-tab" type="button" data-tab="news">الأخبار</button>
+      <button class="dash-tab" type="button" data-tab="registrations">التسجيلات</button>
+      <button class="dash-tab" type="button" data-tab="members">الأعضاء</button>
+      <button class="dash-tab" type="button" data-tab="messages">رسائل التواصل</button>
+    </div>
+
+    <section id="tab-events" class="tab-panel">
+      <div class="table-wrap">
+        <table class="dash-table">
+          <thead><tr><th>العنوان</th><th>التصنيف</th><th>التاريخ</th><th>المقاعد المحجوزة</th><th>إجراء</th></tr></thead>
+          <tbody id="eventsTableBody"></tbody>
+        </table>
+      </div>
+      <p id="eventsEmpty" class="empty-state" hidden>لا توجد فعاليات في قاعدة البيانات حاليًا.</p>
+    </section>
+
+    <section id="tab-news" class="tab-panel" hidden>
+      <div id="newsList" class="regs-list"></div>
+      <p id="newsEmpty" class="empty-state" hidden>لا توجد أخبار منشورة بعد.</p>
+    </section>
+
+    <section id="tab-registrations" class="tab-panel" hidden>
+      <div id="regsList" class="regs-list"></div>
+      <p id="regsEmpty" class="empty-state" hidden>لا توجد تسجيلات بعد.</p>
+    </section>
+
+    <section id="tab-members" class="tab-panel" hidden>
+      <div id="membersList" class="regs-list"></div>
+      <p id="membersEmpty" class="empty-state" hidden>لا يوجد أعضاء مسجلون بعد.</p>
+    </section>
+
+    <section id="tab-messages" class="tab-panel" hidden>
+      <div id="messagesList" class="regs-list"></div>
+      <p id="messagesEmpty" class="empty-state" hidden>لا توجد رسائل تواصل بعد.</p>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo-box">
+        <img src="assets/club-logo.png" alt="Tech Hub Club">
+      </span>
+      <p class="footer-copy">Tech Hub Club — نادي التكنولوجيا بجامعة برج العرب التكنولوجية</p>
+    </div>
+    <nav class="footer-links" aria-label="روابط سريعة">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="about.html">عن النادي</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js?v=4"></script>
+<script type="module" src="js/nav-auth.js?v=8"></script>
+<script type="module" src="js/dashboard.js?v=7"></script>
+</body>
+</html>
+
+
+
+
+

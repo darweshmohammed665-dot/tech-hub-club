@@ -1,0 +1,96 @@
+﻿rules_version = '2';
+// قواعد أمان Firestore — Tech Hub Club (نسخة الأدوار المحسّنة)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && (request.auth.token.email in ["derwesh655@gmail.com"]
+            || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isOrganizer() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/members_public/$(request.auth.uid))
+        && get(/databases/$(database)/documents/members_public/$(request.auth.uid)).data.role == "منظم";
+    }
+
+    // الفعاليات: أي زائر يقرأ. الأدمن والمنظم ينشروا، والمنظم يعدل ويحذف فعالياته هو بس.
+    // الطالب المسجل يزوّد seatsTaken بـ 1 فقط عند حجز مقعد.
+    match /events/{eventId} {
+      allow read: if true;
+      allow create: if isAdmin() || isOrganizer();
+      allow update: if isAdmin()
+        || (isOrganizer() && resource.data.createdBy == request.auth.uid)
+        || (request.auth != null
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seatsTaken'])
+            && request.resource.data.seatsTaken == resource.data.get('seatsTaken', 0) + 1
+            && (request.auth.token.email_verified == true
+                || ('email' in request.auth.token
+                    && request.auth.token.email.matches('.*@phone\\.techhubclub\\.local'))));
+      allow delete: if isAdmin()
+        || (isOrganizer() && resource.data.createdBy == request.auth.uid);
+    }
+
+    // الأخبار: الأدمن بس
+    match /news/{newsId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // التسجيلات: الطالب يسجل لنفسه ويشوف تسجيلاته، والأدمن يشوف الكل
+    match /registrations/{regId} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && (request.auth.token.email_verified == true
+            || ('email' in request.auth.token
+                && request.auth.token.email.matches('.*@phone\\.techhubclub\\.local')));
+      allow read, update, delete: if request.auth != null
+        && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
+    // بيانات المستخدم: كل واحد يعدل بياناته الشخصية ما عدا حقل role، والأدمن يعدل role و requestedRole فقط
+    match /users/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.role == "عضو";
+      allow update: if (request.auth != null && request.auth.uid == uid
+            && request.resource.data.role == resource.data.role)
+        || (isAdmin()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'requestedRole']));
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // البطاقات العامة: الاسم والدور والتخصص بس. الدور ما يتغيرش إلا من الأدمن.
+    match /members_public/{uid} {
+      allow read: if true;
+      allow create: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid
+            && request.resource.data.role == "عضو");
+      allow update: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid
+            && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin()
+        || (request.auth != null && request.auth.uid == uid);
+    }
+
+    // رسائل التواصل: أي حد يبعت، والأدمن بس يقرأ ويدير
+    match /messages/{messageId} {
+      allow create: if request.resource.data.name is string
+        && request.resource.data.name.size() >= 3
+        && request.resource.data.email is string
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 5
+        && request.resource.data.message.size() <= 1500;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // مجموعة الأدمن: بتتظبط يدويًا من الـ Console بس
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
+

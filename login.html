@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول | Tech Hub Club</title>
+  <link rel="stylesheet" href="css/style.css?v=28">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-logo-wrap">
+        <img src="assets/club-logo.png" alt="Tech Hub Club" class="brand-logo">
+      </span>
+      <span class="brand-name brand-en">Tech Hub Club</span>
+    </a>
+    <button id="navToggle" class="nav-toggle" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="index.html#news">الأخبار</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="about.html">عن النادي</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="الوضع الليلي"></button>
+      <a id="navLogin" class="btn btn-primary btn-small" href="login.html">تسجيل الدخول</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="auth-split">
+    <aside class="auth-brand-panel">
+      <div class="auth-logo-box">
+        <img src="assets/club-logo.png" alt="Tech Hub Club">
+      </div>
+      <span class="brand-en" style="font-weight:800;font-size:1.1rem;color:var(--glow-teal);">Tech Hub Club</span>
+      <h2>أهلاً بيك تاني</h2>
+      <p>سجل دخولك عشان تسجل في الفعاليات وتتابع بروفايلك وأخبار النادي أول بأول.</p>
+      <ul class="auth-perks">
+        <li>دخول سريع بالبصمة أو الوجه على جهازك</li>
+        <li>متابعة كل فعالياتك وتحديثاتها في بروفايلك</li>
+        <li>إشعارات وتحديثات الورش والمسابقات بالجامعة</li>
+      </ul>
+      <div class="auth-trust-note">حسابك محمي بـ Firebase Authentication</div>
+    </aside>
+
+    <div class="auth-form-panel">
+      <h1 class="auth-title">تسجيل الدخول</h1>
+      <p class="auth-sub">ادخل بياناتك أو استخدم حساب Google أو البصمة على جهازك.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">البريد الإلكتروني أو رقم التليفون</label>
+          <input type="text" id="email" name="email" autocomplete="username" dir="ltr" placeholder="name@email.com أو 01xxxxxxxxx">
+        </div>
+
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <div class="pass-wrap">
+            <input type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••">
+            <button id="togglePass" class="eye-btn" type="button" aria-label="إظهار كلمة المرور">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-row">
+          <label class="check-label" for="remember">
+            <input type="checkbox" id="remember">
+            <span>فاكرني</span>
+          </label>
+          <a id="forgotPass" class="forgot-link" href="#">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button class="btn-submit-big" type="submit">دخول</button>
+        <p id="bioMsg" class="form-msg" role="status"></p>
+
+        <div class="divider"><span>أو</span></div>
+
+        <div class="social-grid">
+          <button id="btnGoogle" class="btn-google" type="button">
+            <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+            Google
+          </button>
+          <button id="btnApple" class="btn-apple" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.19-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.5.96 1.38 2.1 2.94 3.6 2.88 1.45-.06 2-.93 3.75-.93s2.25.93 3.78.9c1.56-.02 2.55-1.41 3.5-2.81 1.1-1.61 1.56-3.17 1.58-3.25-.03-.02-3.04-1.17-3.08-4.59zM14.16 4.06c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z"/></svg>
+            Apple
+          </button>
+        </div>
+
+        <div class="bio-grid">
+          <button id="btnFingerprint" class="btn-bio" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11a3 3 0 0 1 3 3c0 2-.5 4-1 6"/><path d="M9 14.5c0 2.5-.3 4.5-1 6.5"/><path d="M6.3 12.6c.5 3.4.2 6-.8 8.4"/><path d="M17.7 12.4c.2 3-.3 5.6-1.2 7.6"/><path d="M12 5a7 7 0 0 1 7 7c0 .6 0 1.2-.1 1.8"/><path d="M5 12a7 7 0 0 1 2-4.9"/><path d="M12 8a4 4 0 0 1 4 4"/><path d="M8 12a4 4 0 0 1 .6-2.2"/></svg>
+            بصمة الإصبع
+          </button>
+          <button id="btnFace" class="btn-bio" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9.5 15.5c.8.7 1.6 1 2.5 1s1.7-.3 2.5-1"/><path d="M12 10v3"/></svg>
+            التعرف على الوجه
+          </button>
+        </div>
+
+        <p class="auth-alt">معندكش حساب؟ <a href="register.html">اعمل حساب جديد</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo-box">
+        <img src="assets/club-logo.png" alt="Tech Hub Club">
+      </span>
+      <p class="footer-copy">Tech Hub Club — نادي التكنولوجيا بجامعة برج العرب التكنولوجية</p>
+    </div>
+    <nav class="footer-links" aria-label="روابط سريعة">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="about.html">عن النادي</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js?v=4"></script>
+<script type="module" src="js/auth.js?v=3"></script>
+</body>
+</html>
+
+
+
+

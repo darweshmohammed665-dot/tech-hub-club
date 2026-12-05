@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>البروفايل | Tech Hub Club</title>
+  <link rel="stylesheet" href="css/style.css?v=28">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-logo-wrap">
+        <img src="assets/club-logo.png" alt="Tech Hub Club" class="brand-logo">
+      </span>
+      <span class="brand-name brand-en">Tech Hub Club</span>
+    </a>
+    <button id="navToggle" class="nav-toggle" type="button" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="index.html#news">الأخبار</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="about.html">عن النادي</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="profile.html" class="nav-active" aria-current="page">البروفايل</a>
+      <a id="navAdmin" href="dashboard.html" hidden>لوحة الأدمن</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="الوضع الليلي"></button>
+      <a id="navLogin" class="btn btn-primary btn-small" href="login.html">تسجيل الدخول</a>
+    </div>
+  </div>
+</header>
+
+<main class="container section">
+  <section class="profile-hero">
+    <div id="avatar" class="profile-avatar">؟</div>
+    <div class="profile-hero-info">
+      <h1 id="profile-name">...</h1>
+      <p class="profile-track-line"><span id="profile-role" class="role-badge" hidden>عضو</span> <span id="profile-track"></span></p>
+      <p class="muted" id="profile-email-line"></p>
+    </div>
+    <button id="logout-btn" class="btn btn-outline btn-small" type="button">تسجيل الخروج</button>
+  </section>
+
+  <p id="message" class="message" hidden></p>
+
+  <section class="stats-grid">
+    <div class="stat-card"><span id="statMyRegs" class="stat-num">—</span><span class="stat-label">فعالية مسجلة</span></div>
+    <div class="stat-card"><span id="statRole" class="stat-num">—</span><span class="stat-label">دورك في النادي</span></div>
+  </section>
+
+  <section class="info-card">
+    <h2 class="section-title">بيانات العضو</h2>
+    <form id="editForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="edit-name">الاسم</label>
+          <input type="text" id="edit-name" required minlength="3" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="edit-phone">رقم الهاتف</label>
+          <input type="tel" id="edit-phone" autocomplete="tel" inputmode="numeric" dir="ltr" placeholder="01xxxxxxxxx">
+        </div>
+      </div>
+      <div class="field">
+        <label for="edit-track">التخصص / المسار</label>
+        <select id="edit-track">
+          <option value="">اختر التخصص / المسار</option>
+          <optgroup label="كلية تكنولوجيا الصناعة والطاقة">
+            <option value="تكنولوجيا المعلومات">تكنولوجيا المعلومات</option>
+            <option value="تكنولوجيا السكك الحديدية">تكنولوجيا السكك الحديدية</option>
+            <option value="تكنولوجيا الجرارات والمعدات الزراعية">تكنولوجيا الجرارات والمعدات الزراعية</option>
+            <option value="تكنولوجيا تشغيل وصيانة ماكينات الغزل والنسيج">تكنولوجيا تشغيل وصيانة ماكينات الغزل والنسيج</option>
+            <option value="تكنولوجيا الصناعات الغذائية">تكنولوجيا الصناعات الغذائية</option>
+            <option value="تكنولوجيا الميكاترونكس">تكنولوجيا الميكاترونكس</option>
+          </optgroup>
+          <optgroup label="كلية تكنولوجيا العلوم الصحية التطبيقية">
+            <option value="تكنولوجيا الصناعات الدوائية">تكنولوجيا الصناعات الدوائية</option>
+            <option value="تكنولوجيا إدارة المعلومات الصحية">تكنولوجيا إدارة المعلومات الصحية</option>
+            <option value="تكنولوجيا الرعاية الصحية">تكنولوجيا الرعاية الصحية</option>
+            <option value="تكنولوجيا تركيبات الأسنان">تكنولوجيا تركيبات الأسنان</option>
+          </optgroup>
+        </select>
+      </div>
+      <button id="saveProfileBtn" class="btn-save" type="submit">حفظ التعديلات</button>
+      <p id="editMsg" class="form-msg" role="status"></p>
+    </form>
+    <p style="margin-top:16px;"><strong>البريد الإلكتروني:</strong> <span id="profile-email"></span></p>
+  </section>
+
+  <section class="info-card">
+    <h2 class="section-title">الدخول بالبصمة</h2>
+    <p class="muted" id="bioState">فعّل البصمة على جهازك عشان تدخل بسرعة من غير كلمة سر.</p>
+    <button id="enableBioBtn" class="btn btn-outline btn-small" type="button">تفعيل البصمة على الجهاز ده</button>
+  </section>
+
+  <section class="quick-actions">
+    <a class="btn btn-primary" href="events.html">شوف الفعاليات وسجّل</a>
+    <a class="btn btn-outline" href="members.html">أعضاء النادي</a>
+    <a id="adminLink" class="btn btn-teal" href="dashboard.html" hidden>لوحة تحكم الأدمن</a>
+  </section>
+
+  <section>
+    <h2 class="section-title">فعالياتي المسجلة</h2>
+    <div id="registrations-list" class="regs-list"></div>
+    <p id="empty-state" class="empty-state" hidden>لسه ما سجلتش في أي فعالية — <a href="events.html">شوف الفعاليات</a> واختار أول فعالية ليك.</p>
+  </section>
+</main>
+
+<template id="registration-card-template">
+  <article class="reg-item">
+    <div>
+      <strong class="event-card-title" style="display:block;"></strong>
+      <span class="event-card-meta muted"></span>
+    </div>
+    <a class="btn btn-outline btn-small event-card-link" href="events.html">عرض الفعالية</a>
+  </article>
+</template>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo-box">
+        <img src="assets/club-logo.png" alt="Tech Hub Club">
+      </span>
+      <p class="footer-copy">Tech Hub Club — نادي التكنولوجيا بجامعة برج العرب التكنولوجية</p>
+    </div>
+    <nav class="footer-links" aria-label="روابط سريعة">
+      <a href="index.html">الرئيسية</a>
+      <a href="events.html">الفعاليات</a>
+      <a href="members.html">الأعضاء</a>
+      <a href="about.html">عن النادي</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js?v=4"></script>
+<script type="module" src="js/nav-auth.js?v=8"></script>
+<script type="module" src="js/profile.js?v=6"></script>
+</body>
+</html>
+
+
+
+
+
