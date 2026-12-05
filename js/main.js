@@ -78,24 +78,27 @@
   document.body.appendChild(nav);
 })();
 
-// Color theme picker (accent themes)
+
+// Color theme picker (full themes)
 (function () {
   var savedAccent = localStorage.getItem("thc_accent");
   if (savedAccent) document.documentElement.setAttribute("data-accent", savedAccent);
   var actions = document.querySelector(".header-actions");
   if (!actions || document.querySelector(".accent-picker")) return;
   var themes = [
-    ["teal", "التركوازي", "#0E7C86"],
-    ["orange", "البرتقالي", "#F06423"],
-    ["violet", "البنفسجي", "#7C3AED"],
-    ["green", "الأخضر", "#0E9F6E"],
-    ["blue", "الأزرق", "#2563EB"]
+    ["teal", "التركوازي", "linear-gradient(135deg,#0E7C86,#f5bc35)"],
+    ["orange", "البرتقالي الناري", "linear-gradient(135deg,#F06423,#FF8A3D)"],
+    ["sunset", "الغروب", "linear-gradient(135deg,#DB2777,#F97316)"],
+    ["gold", "الذهبي الليلي", "linear-gradient(135deg,#B48214,#D9A62E)"],
+    ["violet", "البنفسجي", "linear-gradient(135deg,#7C3AED,#DB2777)"],
+    ["green", "الأخضر الزمردي", "linear-gradient(135deg,#0E9F6E,#65A30D)"],
+    ["blue", "الأزرق الملكي", "linear-gradient(135deg,#2563EB,#0284C7)"]
   ];
   var wrap = document.createElement("span");
   wrap.className = "accent-picker";
   wrap.innerHTML = '<button class="accent-btn" type="button" aria-label="سمات الألوان"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21c4 0 4-3 1.5-3.5"/></svg></button><div class="accent-menu" hidden>' + themes.map(function (t) {
     var active = (savedAccent || "teal") === t[0] ? " active" : "";
-    return '<button class="accent-dot' + active + '" type="button" data-accent="' + t[0] + '" title="' + t[1] + '" style="background:' + t[2] + '"></button>';
+    return '<button class="accent-item' + active + '" type="button" data-accent="' + t[0] + '"><span class="accent-swatch" style="background:' + t[2] + '"></span>' + t[1] + '</button>';
   }).join("") + "</div>";
   actions.insertBefore(wrap, actions.firstChild);
   var btn = wrap.querySelector(".accent-btn");
@@ -103,12 +106,12 @@
   btn.addEventListener("click", function (e) { e.stopPropagation(); menu.hidden = !menu.hidden; });
   document.addEventListener("click", function () { menu.hidden = true; });
   menu.addEventListener("click", function (e) {
-    var dot = e.target.closest(".accent-dot");
-    if (!dot) return;
-    var name = dot.getAttribute("data-accent");
+    var item = e.target.closest(".accent-item");
+    if (!item) return;
+    var name = item.getAttribute("data-accent");
     if (name === "teal") { document.documentElement.removeAttribute("data-accent"); localStorage.removeItem("thc_accent"); }
     else { document.documentElement.setAttribute("data-accent", name); localStorage.setItem("thc_accent", name); }
-    menu.querySelectorAll(".accent-dot").forEach(function (d) { d.classList.toggle("active", d === dot); });
+    menu.querySelectorAll(".accent-item").forEach(function (d) { d.classList.toggle("active", d === item); });
     menu.hidden = true;
   });
 })();

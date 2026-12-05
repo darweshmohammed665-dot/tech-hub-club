@@ -2319,3 +2319,35 @@ html[data-theme="dark"] .accent-menu{background:rgba(8,63,68,.92)}
   html[data-theme="dark"] .bottom-nav a.active{background:var(--teal);color:#fff}
   body{padding-bottom:96px}
 }
+
+/* Strong themes v36 */
+html[data-accent="orange"]{--bg:#FFF7F0;--surface:#FFFDFB;--surface-soft:rgba(255,138,61,.14);--surface-glass:rgba(255,247,240,.8);--text:#4A1D05;--text-muted:rgba(122,46,14,.72);--teal:#F06423;--teal-dark:#7A2E0E;--yellow:#FF8A3D;--glow-amber:#FFD9C4;--glow-teal:#FFC9A8;--border:rgba(240,100,35,.2);--border-strong:rgba(240,100,35,.42);--shadow-md:0 16px 40px rgba(240,100,35,.18)}
+html[data-accent="orange"][data-theme="dark"]{--bg:#1A0D05;--surface:rgba(60,26,8,.96);--surface-soft:rgba(240,100,35,.18);--surface-glass:rgba(40,18,6,.85);--text:#FFF3E8;--text-muted:rgba(255,217,196,.8)}
+html[data-accent="sunset"]{--bg:#FFF5F7;--surface:#FFFDFE;--surface-soft:rgba(219,39,119,.1);--surface-glass:rgba(255,245,247,.8);--text:#4A0E2E;--text-muted:rgba(122,20,70,.72);--teal:#DB2777;--teal-dark:#831843;--yellow:#F97316;--glow-amber:#FED7AA;--glow-teal:#FBCFE8;--border:rgba(219,39,119,.2);--border-strong:rgba(219,39,119,.42);--shadow-md:0 16px 40px rgba(219,39,119,.18)}
+html[data-accent="sunset"][data-theme="dark"]{--bg:#1C0713;--surface:rgba(66,14,42,.96);--surface-soft:rgba(219,39,119,.2);--surface-glass:rgba(46,8,28,.85);--text:#FFF0F6;--text-muted:rgba(251,207,232,.8)}
+html[data-accent="gold"]{--bg:#FBF7EC;--surface:#FFFEF9;--surface-soft:rgba(180,130,20,.12);--surface-glass:rgba(251,247,236,.8);--text:#3D2E05;--text-muted:rgba(100,76,10,.72);--teal:#B48214;--teal-dark:#5C430A;--yellow:#D9A62E;--glow-amber:#F5E3B3;--glow-teal:#EFE0B8;--border:rgba(180,130,20,.22);--border-strong:rgba(180,130,20,.45);--shadow-md:0 16px 40px rgba(180,130,20,.2)}
+html[data-accent="gold"][data-theme="dark"]{--bg:#141003;--surface:rgba(52,40,8,.96);--surface-soft:rgba(217,166,46,.18);--surface-glass:rgba(34,26,4,.85);--text:#FFF8E1;--text-muted:rgba(245,227,179,.82)}
+html[data-accent="violet"]{--bg:#FAF7FF;--surface:#FFFFFF;--surface-soft:rgba(124,58,237,.1);--surface-glass:rgba(250,247,255,.8);--text:#2E1065;--text-muted:rgba(46,16,101,.7);--teal:#7C3AED;--teal-dark:#2E1065;--yellow:#DB2777;--glow-amber:#FBCFE8;--glow-teal:#DDD6FE;--border:rgba(124,58,237,.2);--border-strong:rgba(124,58,237,.42);--shadow-md:0 16px 40px rgba(124,58,237,.18)}
+html[data-accent="violet"][data-theme="dark"]{--bg:#120826;--surface:rgba(38,18,80,.96);--surface-soft:rgba(124,58,237,.2);--surface-glass:rgba(24,10,54,.85);--text:#F3EFFF;--text-muted:rgba(221,214,254,.8)}
+html[data-accent="green"]{--bg:#F2FBF6;--surface:#FFFFFF;--surface-soft:rgba(14,159,110,.1);--surface-glass:rgba(242,251,246,.8);--text:#064E3B;--text-muted:rgba(6,78,59,.7);--teal:#0E9F6E;--teal-dark:#064E3B;--yellow:#65A30D;--glow-amber:#D9F99D;--glow-teal:#A7F3D0;--border:rgba(14,159,110,.2);--border-strong:rgba(14,159,110,.42);--shadow-md:0 16px 40px rgba(14,159,110,.18)}
+html[data-accent="green"][data-theme="dark"]{--bg:#04150E;--surface:rgba(6,50,36,.96);--surface-soft:rgba(14,159,110,.2);--surface-glass:rgba(4,34,24,.85);--text:#E9FFF4;--text-muted:rgba(167,243,208,.8)}
+html[data-accent="blue"]{--bg:#F3F8FF;--surface:#FFFFFF;--surface-soft:rgba(37,99,235,.09);--surface-glass:rgba(243,248,255,.8);--text:#172554;--text-muted:rgba(23,37,84,.7);--teal:#2563EB;--teal-dark:#172554;--yellow:#0284C7;--glow-amber:#BAE6FD;--glow-teal:#BFDBFE;--border:rgba(37,99,235,.2);--border-strong:rgba(37,99,235,.42);--shadow-md:0 16px 40px rgba(37,99,235,.18)}
+html[data-accent="blue"][data-theme="dark"]{--bg:#050B1F;--surface:rgba(12,26,64,.96);--surface-soft:rgba(37,99,235,.2);--surface-glass:rgba(7,16,42,.85);--text:#EAF2FF;--text-muted:rgba(191,219,254,.8)}
+html[data-accent] body{background-color:var(--bg);color:var(--text)}
+html[data-accent] .site-header{background:var(--surface-glass)!important}
+html[data-accent] .bottom-nav{background:var(--surface-glass)}
+html[data-accent] .btn-primary,html[data-accent] .btn-yellow{background:linear-gradient(135deg,var(--yellow),var(--teal));color:#fff;border:none}
+html[data-accent] .btn-teal{background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff}
+html[data-accent] .brand-name{color:var(--teal)}
+html[data-accent] .hero-eyebrow{background:var(--surface-soft);color:var(--teal-dark)}
+html[data-accent] body::before{background:radial-gradient(circle,var(--glow-amber) 0%,transparent 70%)}
+html[data-accent] body::after{background:radial-gradient(circle,var(--glow-teal) 0%,transparent 70%)}
+html[data-accent] .card,html[data-accent] .strip-card{box-shadow:var(--shadow-md)}
+.accent-picker{position:relative}
+.accent-btn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.5);border:1.5px solid var(--border-strong);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.accent-menu{position:absolute;inset-inline-end:0;top:calc(100% + 10px);background:var(--surface-glass);backdrop-filter:blur(16px);border:1px solid var(--border-strong);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.18);padding:14px;display:flex;flex-direction:column;gap:8px;z-index:130;min-width:190px}
+.accent-menu[hidden]{display:none}
+.accent-item{display:flex;align-items:center;gap:10px;background:none;border:none;font-family:inherit;font-weight:700;font-size:.92rem;color:var(--text);cursor:pointer;padding:8px 10px;border-radius:12px;text-align:start;width:100%}
+.accent-item:hover{background:var(--surface-soft)}
+.accent-item.active{background:var(--surface-soft);outline:1.5px solid var(--border-strong)}
+.accent-swatch{width:26px;height:26px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 2px 5px rgba(255,255,255,.5),0 3px 8px rgba(0,0,0,.2)}
