@@ -1,5 +1,5 @@
-﻿// js/main.js â€” Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø¹Ø§Ù…Ø© Ù„Ù„Ù…ÙˆÙ‚Ø¹ (Tech Hub Club)
-// Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ù„ÙŠÙ„ÙŠ/Ø§Ù„Ù†Ù‡Ø§Ø±ÙŠ + Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„ + Ø£Ù†ÙŠÙ…ÙŠØ´Ù† Ø§Ù„Ø¸Ù‡ÙˆØ± Ù…Ø¹ Ø§Ù„Ø³ÙƒØ±ÙˆÙ„
+// js/main.js — إعدادات عامة للموقع (Tech Hub Club)
+// الوضع الليلي/النهاري + قائمة الموبايل + أنيميشن الظهور مع السكرول
 (function () {
   const root = document.documentElement;
   const saved = localStorage.getItem("thc_theme");
@@ -17,7 +17,7 @@
     if (!toggle) return;
     const dark = root.getAttribute("data-theme") === "dark";
     toggle.innerHTML = dark ? SUN : MOON;
-    toggle.setAttribute("aria-label", dark ? "Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ù†Ù‡Ø§Ø±ÙŠ" : "Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ù„ÙŠÙ„ÙŠ");
+    toggle.setAttribute("aria-label", dark ? "الوضع النهاري" : "الوضع الليلي");
   }
 
   paintIcon();
@@ -30,7 +30,7 @@
     });
   }
 
-  // Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„
+  // قائمة الموبايل
   const navToggle = document.getElementById("navToggle");
   const mainNav = document.querySelector(".main-nav");
   if (navToggle && mainNav) {
@@ -40,7 +40,7 @@
     });
   }
 
-  // Scroll Reveal Ù„Ù„Ø³ÙƒØ§Ø´Ù†
+  // Scroll Reveal للسكاشن
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && reveals.length) {
     const observer = new IntersectionObserver(entries => {
@@ -78,42 +78,176 @@
   document.body.appendChild(nav);
 })();
 
-
-
-
-// Color theme picker (full themes)
+// Color theme picker (Theme Studio with 22+ gradient & glass themes)
 (function () {
-  var savedAccent = localStorage.getItem("thc_accent");
-  if (savedAccent) document.documentElement.setAttribute("data-accent", savedAccent);
+  var root = document.documentElement;
+  var THEME_KEY = "thc_accent";
+  var PATTERN_PREFIX = "thc_pattern_";
+
+  var themes = [
+    { id: "teal", name: "التركوازي", preview: "linear-gradient(135deg, #083F44 0%, #0E7C86 55%, #f5bc35 100%)", defaultMode: null },
+    { id: "dark-chrome", name: "كروم داكن", preview: "linear-gradient(135deg, #1b1d21 0%, #4b5059 55%, #b8bec7 100%)", defaultMode: "dark" },
+    { id: "liquid-chrome-3d", name: "كروم سائل 3D", preview: "linear-gradient(135deg, #d7dce2 0%, #6b717a 32%, #0a0b0d 55%, #3d4148 82%, #7d838d 100%)", defaultMode: "dark" },
+    { id: "dot-os", name: "Dot OS", preview: "linear-gradient(135deg, #ff5e3a 0%, #e11d74 52%, #7c3aed 100%)", defaultMode: null },
+    { id: "warm-amber", name: "إمبر دافئ", preview: "linear-gradient(135deg, #2b0f03 0%, #9a3412 52%, #ea7b30 100%)", defaultMode: "dark" },
+    { id: "opal", name: "أوبال", preview: "linear-gradient(135deg, #0d2b2b 0%, #2dd4bf 48%, #a855f7 100%)", defaultMode: null },
+    { id: "moving-glass", name: "زجاج متحرك", preview: "linear-gradient(135deg, #7e93a6 0%, #f3c68f 52%, #2c2824 100%)", defaultMode: null },
+    { id: "y2k-holo", name: "Y2K هولو", preview: "linear-gradient(135deg, #0f172a 0%, #38bdf8 46%, #c084fc 100%)", defaultMode: null },
+    { id: "deerflow", name: "DeerFlow", preview: "linear-gradient(135deg, #9c7a62 0%, #140f0d 52%, #9f2213 100%)", defaultMode: "dark" },
+    { id: "y2k-reboot", name: "Y2K ريبوت", preview: "linear-gradient(135deg, #fce7f3 0%, #f472b6 50%, #c084fc 100%)", defaultMode: "light" },
+    { id: "warm-glass", name: "زجاج دافئ", preview: "linear-gradient(135deg, #fbd2c0 0%, #fb7b54 50%, #3d1b10 100%)", defaultMode: null },
+    { id: "y2k-glossy", name: "Y2K جلوسي", preview: "linear-gradient(135deg, #f1f5f9 0%, #7aa2d4 52%, #4f46e5 100%)", defaultMode: "light" },
+    { id: "thermal", name: "حراري", preview: "linear-gradient(135deg, #0284c7 0%, #22d3ee 32%, #facc15 68%, #ea580c 100%)", defaultMode: null },
+    { id: "glassy-blue", name: "أزرق زجاجي", preview: "linear-gradient(135deg, #bae6fd 0%, #60a5fa 48%, #1d4ed8 100%)", defaultMode: "light" },
+    { id: "dark-lime", name: "داكن وليموني", preview: "linear-gradient(135deg, #1b2407 0%, #65a30d 55%, #bef264 100%)", defaultMode: "dark" },
+    { id: "pastel-glass", name: "زجاج باستيل", preview: "linear-gradient(135deg, #fde2d8 0%, #e2d4f8 52%, #c7f0f5 100%)", defaultMode: "light" },
+    { id: "soft-mist", name: "ضباب ناعم", preview: "linear-gradient(135deg, #fb8a75 0%, #d8c4f2 52%, #6b72d6 100%)", defaultMode: "light" },
+    { id: "neon-run", name: "جري نيون", preview: "linear-gradient(135deg, #1c0f0a 0%, #7c2d12 50%, #ea580c 100%)", defaultMode: "dark" },
+    { id: "track", name: "مضمار", preview: "linear-gradient(135deg, #f8e1e4 0%, #f07b8b 52%, #c83349 100%)", defaultMode: "light" },
+    { id: "iron-gym", name: "جيم حديد", preview: "linear-gradient(135deg, #272716 0%, #856b0e 52%, #eab308 100%)", defaultMode: "dark" },
+    { id: "biphoria", name: "BiPhoria", preview: "linear-gradient(135deg, #ec4899 0%, #9333ea 50%, #3b82f6 100%)", defaultMode: "dark" },
+    { id: "abstract-3d", name: "3D مجرد", preview: "linear-gradient(135deg, #fda481 0%, #f472b6 52%, #9333ea 100%)", defaultMode: null },
+    { id: "clean-ui", name: "UI نظيف", preview: "linear-gradient(135deg, #ffffff 0%, #eef2ff 54%, #6384ff 100%)", defaultMode: "light" },
+    { id: "y2k", name: "Y2K", preview: "linear-gradient(135deg, #fff1f8 0%, #f9a8d4 52%, #c084fc 100%)", defaultMode: "light" },
+    { id: "silver-chrome", name: "سيلفر كروم", preview: "linear-gradient(135deg, #ffffff 0%, #cbd5e1 52%, #64748b 100%)", defaultMode: "light" }
+  ];
+
+  var patternColors = [
+    { id: "auto", label: "تلقائي", color: "conic-gradient(#0E7C86, #7C3AED, #EC4899, #F97316, #0E7C86)" },
+    { id: "red", label: "أحمر", color: "#EF4444" },
+    { id: "violet", label: "بنفسجي", color: "#A855F7" },
+    { id: "pink", label: "وردي", color: "#EC4899" },
+    { id: "orange", label: "برتقالي", color: "#F97316" },
+    { id: "cyan", label: "سماوي", color: "#06B6D4" },
+    { id: "lime", label: "ليموني", color: "#A3E635" },
+    { id: "blue", label: "أزرق", color: "#3B82F6" },
+    { id: "gold", label: "ذهبي", color: "#EAB308" },
+    { id: "emerald", label: "زمردي", color: "#10B981" },
+    { id: "slate", label: "رمادي", color: "#64748B" }
+  ];
+
+  function applyPatternColor(themeId, colorVal) {
+    if (!colorVal || colorVal === "auto") {
+      root.style.removeProperty("--teal");
+      root.style.removeProperty("--yellow");
+      root.removeAttribute("data-pattern");
+    } else {
+      root.style.setProperty("--teal", colorVal);
+      root.style.setProperty("--yellow", colorVal);
+      root.setAttribute("data-pattern", colorVal);
+    }
+  }
+
+  function applyTheme(themeId, switchMode) {
+    var found = themes.find(function (t) { return t.id === themeId; }) || themes[0];
+    if (found.id === "teal") {
+      root.removeAttribute("data-accent");
+      localStorage.removeItem(THEME_KEY);
+    } else {
+      root.setAttribute("data-accent", found.id);
+      localStorage.setItem(THEME_KEY, found.id);
+    }
+    if (switchMode && found.defaultMode) {
+      root.setAttribute("data-theme", found.defaultMode);
+      localStorage.setItem("thc_theme", found.defaultMode);
+      var tgl = document.getElementById("themeToggle") || document.getElementById("themeBtn");
+      if (tgl) {
+        var dark = found.defaultMode === "dark";
+        tgl.innerHTML = dark
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      }
+    }
+    var savedPat = localStorage.getItem(PATTERN_PREFIX + found.id) || "auto";
+    applyPatternColor(found.id, savedPat);
+    return found.id;
+  }
+
+  var savedAccent = localStorage.getItem(THEME_KEY) || "teal";
+  applyTheme(savedAccent, false);
+
   var actions = document.querySelector(".header-actions");
   if (!actions || document.querySelector(".accent-picker")) return;
-  var themes = [
-    ["teal", "التركوازي", "linear-gradient(135deg,#0E7C86,#f5bc35)"],
-    ["orange", "البرتقالي الناري", "linear-gradient(135deg,#F06423,#FF8A3D)"],
-    ["sunset", "الغروب", "linear-gradient(135deg,#DB2777,#F97316)"],
-    ["gold", "الذهبي الليلي", "linear-gradient(135deg,#B48214,#D9A62E)"],
-    ["violet", "البنفسجي", "linear-gradient(135deg,#7C3AED,#DB2777)"],
-    ["green", "الأخضر الزمردي", "linear-gradient(135deg,#0E9F6E,#65A30D)"],
-    ["blue", "الأزرق الملكي", "linear-gradient(135deg,#2563EB,#0284C7)"]
-  ];
+
   var wrap = document.createElement("span");
   wrap.className = "accent-picker";
-  wrap.innerHTML = '<button class="accent-btn" type="button" aria-label="سمات الألوان"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21c4 0 4-3 1.5-3.5"/></svg></button><div class="accent-menu" hidden>' + themes.map(function (t) {
-    var active = (savedAccent || "teal") === t[0] ? " active" : "";
-    return '<button class="accent-item' + active + '" type="button" data-accent="' + t[0] + '"><span class="accent-swatch" style="background:' + t[2] + '"></span>' + t[1] + '</button>';
-  }).join("") + "</div>";
+  wrap.innerHTML =
+    '<button class="accent-btn" type="button" aria-label="سمات المظهر" title="سمات المظهر">' +
+      '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21c4 0 4-3 1.5-3.5"/></svg>' +
+    '</button>' +
+    '<div class="accent-menu" hidden>' +
+      '<div class="theme-studio-head">' +
+        '<strong>سمات المظهر</strong>' +
+        '<span class="theme-studio-count">' + themes.length + ' سمة</span>' +
+      '</div>' +
+      '<div class="theme-cards-grid">' +
+        themes.map(function (t) {
+          var active = savedAccent === t.id ? " active" : "";
+          return '<button class="theme-card-btn' + active + '" type="button" data-accent="' + t.id + '">' +
+            '<span class="theme-card-swatch" style="background:' + t.preview + '"></span>' +
+            '<span class="theme-card-name">' + t.name + '</span>' +
+          '</button>';
+        }).join("") +
+      '</div>' +
+      '<div class="pattern-section">' +
+        '<div class="pattern-title">لون النمط (يتغير لكل نمط على حدة)</div>' +
+        '<div class="pattern-dots">' +
+          patternColors.map(function (p) {
+            return '<button class="pattern-dot" type="button" data-pattern="' + p.color + '" data-pattern-id="' + p.id + '" title="' + p.label + '" style="background:' + p.color + '"></button>';
+          }).join("") +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
   actions.insertBefore(wrap, actions.firstChild);
+
   var btn = wrap.querySelector(".accent-btn");
   var menu = wrap.querySelector(".accent-menu");
-  btn.addEventListener("click", function (e) { e.stopPropagation(); menu.hidden = !menu.hidden; });
-  document.addEventListener("click", function () { menu.hidden = true; });
+
+  function syncPatternDots(themeId) {
+    var activePat = localStorage.getItem(PATTERN_PREFIX + themeId) || "auto";
+    menu.querySelectorAll(".pattern-dot").forEach(function (dot) {
+      var val = dot.getAttribute("data-pattern-id") === "auto" ? "auto" : dot.getAttribute("data-pattern");
+      dot.classList.toggle("active", val === activePat);
+    });
+  }
+  syncPatternDots(savedAccent);
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    menu.hidden = !menu.hidden;
+  });
   menu.addEventListener("click", function (e) {
-    var item = e.target.closest(".accent-item");
-    if (!item) return;
-    var name = item.getAttribute("data-accent");
-    if (name === "teal") { document.documentElement.removeAttribute("data-accent"); localStorage.removeItem("thc_accent"); }
-    else { document.documentElement.setAttribute("data-accent", name); localStorage.setItem("thc_accent", name); }
-    menu.querySelectorAll(".accent-item").forEach(function (d) { d.classList.toggle("active", d === item); });
+    e.stopPropagation();
+  });
+  document.addEventListener("click", function () {
     menu.hidden = true;
+  });
+
+  menu.addEventListener("click", function (e) {
+    var card = e.target.closest(".theme-card-btn");
+    if (card) {
+      var name = card.getAttribute("data-accent");
+      var applied = applyTheme(name, true);
+      menu.querySelectorAll(".theme-card-btn").forEach(function (c) {
+        c.classList.toggle("active", c === card);
+      });
+      syncPatternDots(applied);
+      return;
+    }
+
+    var patDot = e.target.closest(".pattern-dot");
+    if (patDot) {
+      var currentTheme = localStorage.getItem(THEME_KEY) || "teal";
+      var patId = patDot.getAttribute("data-pattern-id");
+      var patVal = patId === "auto" ? "auto" : patDot.getAttribute("data-pattern");
+      if (patVal === "auto") {
+        localStorage.removeItem(PATTERN_PREFIX + currentTheme);
+      } else {
+        localStorage.setItem(PATTERN_PREFIX + currentTheme, patVal);
+      }
+      applyPatternColor(currentTheme, patVal);
+      syncPatternDots(currentTheme);
+    }
   });
 })();
