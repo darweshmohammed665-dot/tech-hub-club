@@ -1,4 +1,4 @@
-﻿// js/register-event.js — تسجيل طالب في فعالية (صفحة مروان + ربط Firebase بتاع درويش)
+// js/register-event.js — تسجيل طالب في فعالية (صفحة مروان + ربط Firebase بتاع درويش)
 // بيقرأ رقم الفعالية من الرابط: register-event.html?id=EVENT_ID
 // بيملأ اسم الفعالية وتاريخها ومكانها والمقاعد المتبقية، وبيتحقق من الاسم ورقم الموبايل،
 // وبيمنع التسجيل مرتين، وبيحجز مقعد واحد بمعاملة (Transaction) على عدّاد seatsTaken
@@ -88,15 +88,15 @@ async function loadEvent() {
 }
 
 onAuthStateChanged(auth, user => {
+  if (user && !user.emailVerified && user.providerData.some(pr => pr.providerId === "password")) {
+    const m = document.getElementById("message");
+    if (m) { m.textContent = "لازم تفعّل إيميلك الأول — افتح رسالة التفعيل ودوس الرابط، وبعدين ارجع سجّل."; m.hidden = false; }
+    const b = document.getElementById("submit-btn");
+    if (b) b.disabled = true;
+  }
   currentUser = user;
   if (!user) {
     showMessage("سجّل دخول الأول عشان تسجل في الفعالية", "error");
-    if (submitBtn) submitBtn.disabled = true;
-    return;
-  }
-  const needsVerify = user && !user.emailVerified && user.providerData.some(pr => pr.providerId === "password") && user.email && !user.email.endsWith("@phone.techhubclub.local");
-  if (needsVerify) {
-    showMessage("لازم تفعّل إيميلك الأول — افتح رسالة التفعيل ودوس الرابط، وبعدين حدّث الصفحة وسجّل.", "error");
     if (submitBtn) submitBtn.disabled = true;
     return;
   }
@@ -116,8 +116,6 @@ if (form) {
 
     if (!eventId) { showMessage("رابط الفعالية ناقص رقمها (id)", "error"); return; }
     if (!currentUser) { location.href = "login.html"; return; }
-    const needsVerify = currentUser && !currentUser.emailVerified && currentUser.providerData.some(pr => pr.providerId === "password") && currentUser.email && !currentUser.email.endsWith("@phone.techhubclub.local");
-    if (needsVerify) { showMessage("لازم تفعّل إيميلك الأول — افتح رسالة التفعيل ودوس الرابط، وبعدين حدّث الصفحة وسجّل.", "error"); return; }
 
     const name = document.getElementById("name").value.trim();
     const phone = normalizePhone(document.getElementById("phone").value);
@@ -171,6 +169,7 @@ if (form) {
       hideMessage();
       form.hidden = true;
       if (successBox) successBox.hidden = false;
+      if (window.thcCelebrate) window.thcCelebrate("تم حجز مقعدك!", "سجّلناك في الفعالية بنجاح");
       loadEvent();
     } catch (err) {
       if (submitBtn) submitBtn.disabled = false;
@@ -183,4 +182,3 @@ if (form) {
 }
 
 loadEvent();
-

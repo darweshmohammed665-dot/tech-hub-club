@@ -233,6 +233,8 @@
         c.classList.toggle("active", c === card);
       });
       syncPatternDots(applied);
+      var themeObj = themes.find(function (t) { return t.id === applied; });
+      if (window.thcToast && themeObj) window.thcToast('تم تطبيق سمة "' + themeObj.name + '"');
       return;
     }
 
@@ -248,6 +250,75 @@
       }
       applyPatternColor(currentTheme, patVal);
       syncPatternDots(currentTheme);
+      if (window.thcToast) window.thcToast("تم تحديث لون النمط");
     }
   });
+})();
+
+// Delightful Micro-Interactions: Scroll Progress Bar + Toast + Animated Checkmark Celebration
+(function () {
+  // 1. Top Scroll Progress Bar
+  var bar = document.createElement("div");
+  bar.className = "thc-scroll-bar";
+  document.body.appendChild(bar);
+  function updateScrollBar() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    bar.style.width = pct + "%";
+  }
+  window.addEventListener("scroll", updateScrollBar, { passive: true });
+  updateScrollBar();
+
+  // 2. Floating Toast Notification
+  var toastTimer = null;
+  window.thcToast = function (msg) {
+    var el = document.querySelector(".thc-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "thc-toast";
+      document.body.appendChild(el);
+    }
+    el.innerHTML =
+      '<span class="thc-toast-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>' +
+      '<span>' + msg + '</span>';
+    el.classList.remove("show");
+    void el.offsetWidth;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+  };
+
+  // 3. Animated Checkmark Celebration Overlay (Login / Register / Event Success)
+  window.thcCelebrate = function (title, subtitle, redirectUrl) {
+    var old = document.querySelector(".thc-celebrate-overlay");
+    if (old) old.remove();
+    var overlay = document.createElement("div");
+    overlay.className = "thc-celebrate-overlay";
+    var sparks = "";
+    for (var i = 0; i < 8; i++) {
+      sparks += '<span class="thc-spark" style="--i:' + i + '"></span>';
+    }
+    overlay.innerHTML =
+      '<div class="thc-celebrate-card" role="status" aria-live="polite">' +
+        '<div class="thc-check-wrap">' +
+          sparks +
+          '<svg class="thc-check-svg" viewBox="0 0 64 64" fill="none">' +
+            '<circle class="thc-check-circle" cx="32" cy="32" r="28" stroke-width="4"/>' +
+            '<path class="thc-check-mark" d="M20 33l8.5 8.5L45 24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg>' +
+        '</div>' +
+        '<h3>' + (title || "تم بنجاح!") + '</h3>' +
+        (subtitle ? '<p>' + subtitle + '</p>' : '') +
+      '</div>';
+    document.body.appendChild(overlay);
+    if (redirectUrl) {
+      setTimeout(function () { location.href = redirectUrl; }, 1350);
+    } else {
+      setTimeout(function () {
+        overlay.classList.add("hiding");
+        setTimeout(function () { overlay.remove(); }, 300);
+      }, 1700);
+    }
+  };
 })();

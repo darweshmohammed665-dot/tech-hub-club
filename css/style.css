@@ -2410,6 +2410,40 @@ html[data-accent] .site-header{background:var(--surface-glass)!important;border-
 html[data-accent] .bottom-nav{background:var(--surface-glass);border-color:var(--border)}
 html[data-accent] .brand-name,html[data-accent] .section-title .accent{color:var(--teal)}
 html[data-accent] .brand-logo{border-color:var(--teal)!important;box-shadow:0 4px 16px var(--border-strong)!important}
+
+/* Micro-Interactions: Scroll Bar, Toast, Card Sheen & Animated Checkmark Celebration */
+.thc-scroll-bar{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--theme-gradient,linear-gradient(90deg,var(--teal),var(--yellow)));z-index:999;pointer-events:none;transition:width .1s linear;box-shadow:0 0 10px var(--border-strong)}
+
+.btn{transition:transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background .2s ease}
+.btn:active:not(:disabled){transform:scale(.96)}
+
+.strip-card,.event-card,.member-card,.stat-card{position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .25s ease}
+.strip-card:hover,.event-card:hover,.member-card:hover,.stat-card:hover{transform:translateY(-4px)}
+.strip-card::after,.event-card::after{content:"";position:absolute;top:0;inset-inline-start:-120%;width:60%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);transition:inset-inline-start .65s ease;pointer-events:none}
+.strip-card:hover::after,.event-card:hover::after{inset-inline-start:140%}
+
+.thc-toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--surface-glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1.5px solid var(--border-strong);color:var(--text);padding:10px 18px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;font-size:.88rem;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.22);z-index:950;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .25s ease}
+.thc-toast.show{opacity:1;transform:translate(-50%,0)}
+.thc-toast-ico{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+@media (max-width:780px){.thc-toast{bottom:94px}}
+
+.thc-celebrate-overlay{position:fixed;inset:0;background:rgba(6,12,20,.48);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000;animation:thcFadeIn .25s ease forwards}
+.thc-celebrate-overlay.hiding{opacity:0;transition:opacity .28s ease}
+.thc-celebrate-card{background:var(--surface);border:1.5px solid var(--border-strong);border-radius:26px;padding:34px 30px 28px;text-align:center;max-width:360px;width:100%;box-shadow:0 28px 70px rgba(0,0,0,.32);animation:thcPopIn .42s cubic-bezier(.34,1.56,.64,1) forwards}
+.thc-celebrate-card h3{margin:16px 0 6px;font-size:1.28rem;font-weight:700;color:var(--text)}
+.thc-celebrate-card p{margin:0;font-size:.94rem;color:var(--text-muted)}
+
+.thc-check-wrap{position:relative;width:76px;height:76px;margin-inline:auto;display:flex;align-items:center;justify-content:center}
+.thc-check-svg{width:76px;height:76px;overflow:visible}
+.thc-check-circle{stroke:var(--teal);stroke-dasharray:180;stroke-dashoffset:180;animation:thcDraw .55s ease-out .1s forwards}
+.thc-check-mark{stroke:var(--yellow);stroke-dasharray:48;stroke-dashoffset:48;animation:thcDraw .38s ease-out .45s forwards}
+.thc-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--teal);opacity:0;animation:thcSpark .75s ease-out .35s forwards;transform:rotate(calc(var(--i) * 45deg)) translateY(0)}
+.thc-spark:nth-child(even){background:var(--yellow);width:6px;height:6px}
+
+@keyframes thcFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes thcPopIn{from{opacity:0;transform:scale(.82) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes thcDraw{to{stroke-dashoffset:0}}
+@keyframes thcSpark{0%{opacity:0;transform:rotate(calc(var(--i) * 45deg)) translateY(-10px) scale(.5)}40%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--i) * 45deg)) translateY(-48px) scale(.2)}}
 html[data-accent] .hero-title .brand-highlight{background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-accent] .hero-title .brand-highlight::after{background:var(--theme-gradient,linear-gradient(90deg,var(--teal),var(--yellow)))}
 html[data-accent] .btn-primary,html[data-accent] .btn-yellow{background:var(--theme-gradient,var(--yellow));color:#fff;border:none;box-shadow:0 10px 26px var(--border-strong)}

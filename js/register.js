@@ -1,4 +1,4 @@
-﻿// js/register.js — إنشاء حساب حقيقي بـ Firebase (Tech Hub Club)
+// js/register.js — إنشاء حساب حقيقي بـ Firebase (Tech Hub Club)
 // - حساب Email/Password أو برقم التليفون كاسم مستخدم + كلمة سر
 // - إنشاء حساب بـ Google
 // - التخصص/المسار بيتحفظ مع بيانات الطالب
@@ -106,7 +106,11 @@ async function finish(user) {
     }
   }
   say("اتعمل حسابك — أهلا بيك في Tech Hub Club");
-  location.href = "index.html";
+  if (window.thcCelebrate) {
+    window.thcCelebrate("تم إنشاء حسابك بنجاح!", "أهلاً بيك في مجتمع Tech Hub Club", "index.html");
+  } else {
+    location.href = "index.html";
+  }
 }
 
 // إظهار/إخفاء كلمة السر
@@ -141,7 +145,7 @@ form.addEventListener("submit", async e => {
   try {
     say("بنعمل حسابك...");
     const cred = await createUserWithEmailAndPassword(auth, loginEmail, password);
-    if (emailRaw) { try { await sendEmailVerification(cred.user); } catch (e) {} }
+    try { await sendEmailVerification(cred.user); } catch (e) { /* التحقق اختياري لو فشل الإرسال */ }
     await updateProfile(cred.user, { displayName: name });
     await saveStudentDocs(cred.user, {
       name,
@@ -149,7 +153,7 @@ form.addEventListener("submit", async e => {
       phone: phoneRaw || "",
       track
     });
-    say(emailRaw ? "تم إنشاء حسابك ✓ بعتّنالك رابط تفعيل على إيميلك — افتحه ودوس الرابط عشان تفعّل الحساب." : "تم إنشاء حسابك ✓");
+    say("تم إنشاء حسابك ✓ بعتّنالك رابط تفعيل على إيميلك — افتحه ودوس الرابط عشان تفعّل الحساب.");
     await finish(cred.user);
   } catch (err) {
     say(friendlyError(err));
@@ -157,29 +161,44 @@ form.addEventListener("submit", async e => {
 });
 
 // إنشاء حساب بـ Google
-getRedirectResult(auth).then(async (cred) => { if (cred && cred.user) { await saveStudentDocs(cred.user, { name: cred.user.displayName || "", email: cred.user.email || "", phone: "", track: field("track") }); await finish(cred.user); } }).catch(() => {});
+getRedirectResult(auth).then(async (cred) => {
+  if (cred && cred.user) {
+    await saveStudentDocs(cred.user, {
+      name: cred.user.displayName || "",
+      email: cred.user.email || "",
+      phone: "",
+      track: field("track")
+    });
+    await finish(cred.user);
+  }
+}).catch(() => {});
 
 const googleBtn = document.getElementById("googleBtn");
 if (googleBtn) {
   googleBtn.addEventListener("click", async () => {
     try {
       say("بنفتح نافذة Google...");
-      await signInWithRedirect(auth, new GoogleAuthProvider()); return;
+      let cred;
+      try {
+        cred = await signInWithPopup(auth, new GoogleAuthProvider());
+      } catch (e) {
+        if (e && (e.code === "auth/popup-blocked" || e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request")) {
+          say("المتصفح منع النافذة — هنكمل في نفس الصفحة...");
+          await signInWithRedirect(auth, new GoogleAuthProvider());
+          return;
+        }
+        throw e;
+      }
       await saveStudentDocs(cred.user, {
         name: cred.user.displayName || "",
         email: cred.user.email || "",
         phone: "",
         track: field("track")
       });
-      say("تم إنشاء حسابك ✓ أهلا بيك في Tech Hub Club");
-      await finish(cred.user);
+      say("تم إنشاء حسابك ✓ بعتّنالك رابط تفعيل على إيميلك — افتحه ودوس الرابط عشان تفعّل الحساب.");
+    await finish(cred.user);
     } catch (err) {
       say(friendlyError(err));
     }
   });
 }
-
-
-
-
-

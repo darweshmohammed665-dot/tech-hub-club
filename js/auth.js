@@ -1,4 +1,4 @@
-﻿// js/auth.js â€” ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø§Ù„Ø­Ù‚ÙŠÙ‚ÙŠ Ø¨Ù€ Firebase (Tech Hub Club)
+// js/auth.js — تسجيل الدخول الحقيقي بـ Firebase (Tech Hub Club)
 import { auth, db } from "./firebase-config.js";
 import {
   signInWithEmailAndPassword,
@@ -42,14 +42,14 @@ function toLoginEmail(identifier) {
 function friendlyError(err) {
   const code = err && err.code ? err.code : "";
   if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) {
-    return "Ø§Ù„Ø¥ÙŠÙ…ÙŠÙ„/Ø±Ù‚Ù… Ø§Ù„ØªÙ„ÙŠÙÙˆÙ† Ø£Ùˆ ÙƒÙ„Ù…Ø© Ø§Ù„Ø³Ø± ØºÙ„Ø· â€” Ø§ØªØ£ÙƒØ¯ ÙˆØ­Ø§ÙˆÙ„ ØªØ§Ù†ÙŠ";
+    return "الإيميل/رقم التليفون أو كلمة السر غلط — اتأكد وحاول تاني";
   }
-  if (code.includes("too-many-requests")) return "Ù…Ø­Ø§ÙˆÙ„Ø§Øª ÙƒØªÙŠØ± ØºÙ„Ø· â€” Ø§Ø³ØªÙ†Ù‰ Ø´ÙˆÙŠØ© ÙˆØ­Ø§ÙˆÙ„ ØªØ§Ù†ÙŠ";
-  if (code.includes("network")) return "Ù…Ø´ÙƒÙ„Ø© ÙÙŠ Ø§Ù„Ù†Øª â€” Ø§ØªØ£ÙƒØ¯ Ù…Ù† Ø§Ù„Ø§ØªØµØ§Ù„ ÙˆØ­Ø§ÙˆÙ„ ØªØ§Ù†ÙŠ";
-  if (code.includes("popup-closed")) return "Ø§ØªÙ‚ÙÙ„Øª Ù†Ø§ÙØ°Ø© Google Ù‚Ø¨Ù„ Ù…Ø§ ØªÙƒÙ…Ù‘Ù„";
-  if (code.includes("unauthorized-domain")) return "Ø§Ù„Ø¯ÙˆÙ…ÙŠÙ† Ø¯Ù‡ Ù…Ø´ Ù…ÙØ¹Ù‘Ù„ ÙÙŠ Firebase â€” Ø¶ÙŠÙÙ‡ ÙÙŠ Authentication Ø«Ù… Settings Ø«Ù… Authorized domains";
+  if (code.includes("too-many-requests")) return "محاولات كتير غلط — استنى شوية وحاول تاني";
+  if (code.includes("network")) return "مشكلة في النت — اتأكد من الاتصال وحاول تاني";
+  if (code.includes("popup-closed")) return "اتقفلت نافذة Google قبل ما تكمّل";
+  if (code.includes("unauthorized-domain")) return "الدومين ده مش مفعّل في Firebase — ضيفه في Authentication ثم Settings ثم Authorized domains";
   console.error(err);
-  return "Ø­ØµÙ„ Ø®Ø·Ø£ â€” Ø§ÙØªØ­ F12 Ø«Ù… Console ÙˆØ§Ø¨Ø¹ØªÙ„ÙŠ ØµÙˆØ±Ø© Ø§Ù„Ø®Ø·Ø£";
+  return "حصل خطأ — افتح F12 ثم Console وابعتلي صورة الخطأ";
 }
 
 async function applyPersistence() {
@@ -61,15 +61,15 @@ async function ensureStudentDocs(user) {
   try {
     const userRef = doc(db, "users", user.uid);
     const existing = await getDoc(userRef);
-    const name = user.displayName || (user.email ? user.email.split("@")[0] : "Ø¹Ø¶Ùˆ Ø§Ù„Ù†Ø§Ø¯ÙŠ");
+    const name = user.displayName || (user.email ? user.email.split("@")[0] : "عضو النادي");
     if (!existing.exists()) {
       await setDoc(userRef, {
         name,
         email: user.email || "",
         phone: "",
         track: "",
-        role: "Ø¹Ø¶Ùˆ",
-        requestedRole: "Ø¹Ø¶Ùˆ",
+        role: "عضو",
+        requestedRole: "عضو",
         createdAt: serverTimestamp()
       });
     }
@@ -78,7 +78,7 @@ async function ensureStudentDocs(user) {
     if (!cardSnap.exists()) {
       await setDoc(cardRef, {
         name,
-        role: "Ø¹Ø¶Ùˆ",
+        role: "عضو",
         track: "",
         createdAt: serverTimestamp()
       });
@@ -91,7 +91,7 @@ async function ensureStudentDocs(user) {
 let isLoggingIn = false;
 onAuthStateChanged(auth, user => {
   if (user && !isLoggingIn && location.pathname.endsWith("login.html")) {
-    say("Ø§Ù†Øª Ù…Ø³Ø¬Ù„ Ø¯Ø®ÙˆÙ„ Ø£ØµÙ„Ù‹Ø§ â€” Ø¨Ù†ÙˆØ¯ÙŠÙƒ Ù„Ù„Ø±Ø¦ÙŠØ³ÙŠØ©");
+    say("انت مسجل دخول أصلًا — بنوديك للرئيسية");
     setTimeout(() => { location.href = "index.html"; }, 600);
   }
 });
@@ -101,7 +101,7 @@ if (togglePass && passwordInput) {
   togglePass.addEventListener("click", () => {
     const show = passwordInput.type === "password";
     passwordInput.type = show ? "text" : "password";
-    togglePass.setAttribute("aria-label", show ? "Ø¥Ø®ÙØ§Ø¡ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±" : "Ø¥Ø¸Ù‡Ø§Ø± ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±");
+    togglePass.setAttribute("aria-label", show ? "إخفاء كلمة المرور" : "إظهار كلمة المرور");
   });
 }
 
@@ -116,10 +116,10 @@ if (loginForm) {
     e.preventDefault();
     const identifier = emailInput ? emailInput.value.trim() : "";
     const password = passwordInput ? passwordInput.value : "";
-    if (!identifier || !password) { say("Ø§ÙƒØªØ¨ Ø§Ù„Ø¥ÙŠÙ…ÙŠÙ„ Ø£Ùˆ Ø±Ù‚Ù… Ø§Ù„ØªÙ„ÙŠÙÙˆÙ† ÙˆÙƒÙ„Ù…Ø© Ø§Ù„Ø³Ø±"); return; }
+    if (!identifier || !password) { say("اكتب الإيميل أو رقم التليفون وكلمة السر"); return; }
     try {
       isLoggingIn = true;
-      say("Ø¬Ø§Ø±ÙŠ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„...");
+      say("جاري تسجيل الدخول...");
       await applyPersistence();
       await signInWithEmailAndPassword(auth, toLoginEmail(identifier), password);
       if (rememberInput && rememberInput.checked) {
@@ -127,8 +127,12 @@ if (loginForm) {
       } else {
         localStorage.removeItem("thc_user");
       }
-      say("ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ â€” Ø£Ù‡Ù„Ø§Ù‹ Ø¨ÙŠÙƒ");
-      location.href = "index.html";
+      say("تم تسجيل الدخول — أهلاً بيك");
+      if (window.thcCelebrate) {
+        window.thcCelebrate("أهلاً بيك يا بطل!", "تم تسجيل الدخول بنجاح", "index.html");
+      } else {
+        location.href = "index.html";
+      }
     } catch (err) {
       isLoggingIn = false;
       say(friendlyError(err));
@@ -136,18 +140,44 @@ if (loginForm) {
   });
 }
 
-getRedirectResult(auth).then(async (cred) => { if (cred && cred.user) { await ensureStudentDocs(cred.user); location.href = "index.html"; } }).catch(() => {});
+// لو رجعنا من تسجيل دخول Google بالتحويل (لما النافذة المنبثقة تتمنع)
+getRedirectResult(auth).then(async (cred) => {
+  if (cred && cred.user) {
+    await ensureStudentDocs(cred.user);
+    if (window.thcCelebrate) {
+      window.thcCelebrate("أهلاً بيك!", "تم تسجيل الدخول بـ Google بنجاح", "index.html");
+    } else {
+      location.href = "index.html";
+    }
+  }
+}).catch(() => {});
 
 const btnGoogle = document.getElementById("btnGoogle");
 if (btnGoogle) {
   btnGoogle.addEventListener("click", async () => {
     try {
       isLoggingIn = true;
-      say("Ø¨Ù†ÙØªØ­ Ù†Ø§ÙØ°Ø© Google...");
-      const popupPromise = signInWithPopup(auth, new GoogleAuthProvider()); applyPersistence().catch(() => {}); let cred; try { cred = await popupPromise; } catch (e) { if (e && (e.code === "auth/popup-blocked" || e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request")) { say("المتصفح منع النافذة — هنكمل في نفس الصفحة..."); await signInWithRedirect(auth, new GoogleAuthProvider()); return; } throw e; }
+      say("بنفتح نافذة Google...");
+      const popupPromise = signInWithPopup(auth, new GoogleAuthProvider());
+      applyPersistence().catch(() => {});
+      let cred;
+      try {
+        cred = await popupPromise;
+      } catch (e) {
+        if (e && (e.code === "auth/popup-blocked" || e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request")) {
+          say("المتصفح منع النافذة — هنكمل في نفس الصفحة...");
+          await signInWithRedirect(auth, new GoogleAuthProvider());
+          return;
+        }
+        throw e;
+      }
       await ensureStudentDocs(cred.user);
-      say("ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¨Ù€ Google â€” Ø£Ù‡Ù„Ø§Ù‹ Ø¨ÙŠÙƒ");
-      location.href = "index.html";
+      say("تم تسجيل الدخول بـ Google — أهلاً بيك");
+      if (window.thcCelebrate) {
+        window.thcCelebrate("أهلاً بيك!", "تم تسجيل الدخول بـ Google بنجاح", "index.html");
+      } else {
+        location.href = "index.html";
+      }
     } catch (err) {
       isLoggingIn = false;
       say(friendlyError(err));
@@ -158,7 +188,7 @@ if (btnGoogle) {
 const btnApple = document.getElementById("btnApple");
 if (btnApple) {
   btnApple.addEventListener("click", () => {
-    say("ØªØ³Ø¬ÙŠÙ„ Apple Ø¬Ø§Ù‡Ø² Ù„Ù„ØªÙØ¹ÙŠÙ„ ÙˆØ¨ÙŠØ­ØªØ§Ø¬ Ø­Ø³Ø§Ø¨ Ù…Ø·ÙˆØ± Apple Ù…Ø¯ÙÙˆØ¹ â€” Ø§Ø¯Ø®Ù„ Ø¨Ù€ Google Ø£Ùˆ Ø§Ù„Ø¥ÙŠÙ…ÙŠÙ„ Ø¯Ù„ÙˆÙ‚ØªÙŠ");
+    say("تسجيل Apple جاهز للتفعيل وبيحتاج حساب مطور Apple مدفوع — ادخل بـ Google أو الإيميل دلوقتي");
   });
 }
 
@@ -168,12 +198,12 @@ if (forgotPass) {
     e.preventDefault();
     const identifier = emailInput ? emailInput.value.trim() : "";
     if (!identifier.includes("@")) {
-      say("Ø§ÙƒØªØ¨ Ø¥ÙŠÙ…ÙŠÙ„Ùƒ ÙÙŠ Ø®Ø§Ù†Ø© Ø§Ù„Ø¥ÙŠÙ…ÙŠÙ„ Ø§Ù„Ø£ÙˆÙ„ Ø¹Ø´Ø§Ù† Ù†Ø¨Ø¹ØªÙ„Ùƒ Ø±Ø§Ø¨Ø· Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„ØªØ¹ÙŠÙŠÙ†");
+      say("اكتب إيميلك في خانة الإيميل الأول عشان نبعتلك رابط إعادة التعيين");
       return;
     }
     try {
       await sendPasswordResetEmail(auth, identifier.toLowerCase());
-      say("Ø¨Ø¹ØªÙ†Ø§ Ø±Ø§Ø¨Ø· Ø¥Ø¹Ø§Ø¯Ø© ØªØ¹ÙŠÙŠÙ† ÙƒÙ„Ù…Ø© Ø§Ù„Ø³Ø± Ø¹Ù„Ù‰ Ø¥ÙŠÙ…ÙŠÙ„Ùƒ â€” Ø´ÙˆÙ ØµÙ†Ø¯ÙˆÙ‚ Ø§Ù„ÙˆØ§Ø±Ø¯ ÙˆØ§Ù„Ø³Ø¨Ø§Ù…");
+      say("بعتنا رابط إعادة تعيين كلمة السر على إيميلك — شوف صندوق الوارد والسبام");
     } catch (err) {
       say(friendlyError(err));
     }
@@ -188,11 +218,11 @@ function base64urlToBytes(text) {
 
 async function biometricUnlock() {
   if (!window.PublicKeyCredential) {
-    say("Ø¬Ù‡Ø§Ø²Ùƒ Ù…Ø´ Ø¨ÙŠØ¯Ø¹Ù… Ø§Ù„Ø¨ØµÙ…Ø©/Ø§Ù„ÙˆØ¬Ù‡ â€” Ø§Ø³ØªØ®Ø¯Ù… Ø§Ù„Ø¥ÙŠÙ…ÙŠÙ„ Ø£Ùˆ Google");
+    say("جهازك مش بيدعم البصمة/الوجه — استخدم الإيميل أو Google");
     return;
   }
   if (!auth.currentUser) {
-    say("Ø³Ø¬Ù‘Ù„ Ø¯Ø®ÙˆÙ„ Ù…Ø±Ø© Ø¨Ø§Ù„Ø¥ÙŠÙ…ÙŠÙ„ Ø£Ùˆ Google Ø§Ù„Ø£ÙˆÙ„ØŒ ÙˆØ¨Ø¹Ø¯Ù‡Ø§ Ø§Ù„Ø¨ØµÙ…Ø© Ù‡ØªÙØªØ­Ù„Ùƒ Ù…Ù† Ù†ÙØ³ Ø§Ù„Ø¬Ù‡Ø§Ø²");
+    say("سجّل دخول مرة بالإيميل أو Google الأول، وبعدها البصمة هتفتحلك من نفس الجهاز");
     return;
   }
   const credId = localStorage.getItem("thc_passkey_id");
@@ -210,8 +240,12 @@ async function biometricUnlock() {
         }
       });
       if (cred) {
-        say("ØªÙ… Ø§Ù„ØªØ­Ù‚Ù‚ Ø¨Ø§Ù„Ø¨ØµÙ…Ø©/Ø§Ù„ÙˆØ¬Ù‡ â€” Ø£Ù‡Ù„Ø§Ù‹ Ø¨ÙŠÙƒ");
-        location.href = "index.html";
+        say("تم التحقق بالبصمة/الوجه — أهلاً بيك");
+        if (window.thcCelebrate) {
+          window.thcCelebrate("تم التحقق بنجاح!", "أهلاً بيك في Tech Hub Club", "index.html");
+        } else {
+          location.href = "index.html";
+        }
       }
     } else {
       const user = auth.currentUser;
@@ -233,20 +267,24 @@ async function biometricUnlock() {
         const id = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)))
           .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
         localStorage.setItem("thc_passkey_id", id);
-        say("Ø§ØªØ³Ø¬Ù„Øª Ø¨ØµÙ…ØªÙƒ Ø¹Ù„Ù‰ Ø§Ù„Ø¬Ù‡Ø§Ø² Ø¯Ù‡ â€” Ø§Ù„Ù…Ø±Ø© Ø§Ù„Ø¬Ø§ÙŠØ© Ù‡ØªØ¯Ø®Ù„ Ø¨ÙŠÙ‡Ø§ Ø¹Ù„Ù‰ Ø·ÙˆÙ„");
-        location.href = "index.html";
+        say("اتسجلت بصمتك على الجهاز ده — المرة الجاية هتدخل بيها على طول");
+        if (window.thcCelebrate) {
+          window.thcCelebrate("تم تفعيل البصمة!", "هتدخل بيها على طول المرة الجاية", "index.html");
+        } else {
+          location.href = "index.html";
+        }
       }
     }
   } catch (err) {
     console.error(err);
-    say("Ø§ØªÙ„ØºÙ‰ Ø£Ùˆ ÙØ´Ù„ Ø§Ù„ØªØ­Ù‚Ù‚ Ø¨Ø§Ù„Ø¨ØµÙ…Ø© â€” Ø¬Ø±Ø¨ ØªØ§Ù†ÙŠ Ø£Ùˆ Ø§Ø¯Ø®Ù„ Ø¨Ø§Ù„Ø¥ÙŠÙ…ÙŠÙ„");
+    say("اتلغى أو فشل التحقق بالبصمة — جرب تاني أو ادخل بالإيميل");
   }
 }
 
 const btnFingerprint = document.getElementById("btnFingerprint");
 if (btnFingerprint) {
   btnFingerprint.addEventListener("click", async () => {
-    say("Ø­Ø· ØµØ¨Ø§Ø¹Ùƒ Ø¹Ù„Ù‰ Ù…Ø³ØªØ´Ø¹Ø± Ø§Ù„Ø¨ØµÙ…Ø©...");
+    say("حط صباعك على مستشعر البصمة...");
     await biometricUnlock();
   });
 }
@@ -254,14 +292,7 @@ if (btnFingerprint) {
 const btnFace = document.getElementById("btnFace");
 if (btnFace) {
   btnFace.addEventListener("click", async () => {
-    say("Ø¨Øµ Ù„Ù„ÙƒØ§Ù…ÙŠØ±Ø§...");
+    say("بص للكاميرا...");
     await biometricUnlock();
   });
 }
-
-
-
-
-
-
-
