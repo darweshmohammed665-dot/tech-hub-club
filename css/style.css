@@ -2409,6 +2409,20 @@ html[data-accent][data-theme="dark"] body::after{opacity:.32}
 html[data-accent] .site-header{background:var(--surface-glass)!important;border-bottom-color:var(--border)!important}
 html[data-accent] .bottom-nav{background:var(--surface-glass);border-color:var(--border)}
 html[data-accent] .brand-name,html[data-accent] .section-title .accent{color:var(--teal)}
+html[data-accent] .brand-name{background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-logo-wrap.brand-logo-dynamic{position:relative;width:48px!important;height:48px!important;border-radius:15px!important;padding:2px!important;background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)))!important;box-shadow:0 6px 18px var(--border-strong);transition:transform .25s ease,box-shadow .25s ease;overflow:hidden}
+.brand-logo-wrap.brand-logo-dynamic::before{content:"";position:absolute;inset:2px;border-radius:13px;background:var(--surface);z-index:0}
+html[data-theme="dark"] .brand-logo-wrap.brand-logo-dynamic::before{background:rgba(12,16,24,.88)}
+.brand:hover .brand-logo-wrap.brand-logo-dynamic{transform:translateY(-1px) scale(1.04);box-shadow:0 8px 24px var(--border-strong)}
+.brand-svg{position:relative;z-index:1;width:36px;height:36px;display:block;filter:drop-shadow(0 2px 6px var(--surface-soft))}
+@media (max-width:760px){.brand-logo-wrap.brand-logo-dynamic{width:42px!important;height:42px!important;border-radius:13px!important}.brand-logo-wrap.brand-logo-dynamic::before{border-radius:11px}.brand-svg{width:30px;height:30px}}
+
+/* 3D Glossy Icons & Accent Side-Glow Cards (matching screenshot style) */
+.strip-ico-3d{background:transparent!important;width:54px!important;height:54px!important;padding:0!important;box-shadow:none!important}
+.floating-ico-3d{background:transparent!important;width:28px!important;height:28px!important;padding:0!important}
+.ico-3d{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 16px var(--border-strong))}
+html[data-accent] .strip-card,html[data-accent] .event-card,html[data-accent] .stat-card{border-inline-start:2.5px solid var(--teal);border-inline-end:2.5px solid var(--teal)}
+html[data-accent] .bottom-nav a.active{background:var(--surface-soft);color:var(--teal);border-radius:16px}
 html[data-accent] .hero-title .brand-highlight{background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-accent] .hero-title .brand-highlight::after{background:var(--theme-gradient,linear-gradient(90deg,var(--teal),var(--yellow)))}
 html[data-accent] .btn-primary,html[data-accent] .btn-yellow{background:var(--theme-gradient,var(--yellow));color:#fff;border:none;box-shadow:0 10px 26px var(--border-strong)}
