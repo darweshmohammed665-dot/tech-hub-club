@@ -2237,3 +2237,18 @@ img{max-width:100%}
   .hero-title{font-size:1.6rem!important}
   .floating-badge{max-width:70%}
 }
+
+@media (max-width:760px){
+  .header-inner{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important}
+  .brand{order:1!important;flex:0 1 auto}
+  .header-actions{order:2!important;margin-inline-start:auto!important;display:flex!important;align-items:center!important;gap:8px!important}
+  .nav-toggle{order:3!important}
+  .main-nav{order:4!important;width:100%!important}
+  .hero-grid{display:flex!important;flex-direction:column!important}
+  .hero-copy{order:1!important}
+  .hero-visual{order:2!important;position:relative!important;width:100%!important}
+  .floating-badge{position:absolute!important;display:inline-flex!important;align-items:center!important;gap:8px!important;width:fit-content!important;max-width:75%!important}
+  .floating-badge-top{top:10px!important;inset-inline-start:10px!important;inset-inline-end:auto!important}
+  .floating-badge-bottom{bottom:10px!important;inset-inline-end:10px!important;inset-inline-start:auto!important}
+  .floating-ico{width:28px!important;height:28px!important;flex:0 0 auto}
+}
