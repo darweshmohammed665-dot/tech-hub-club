@@ -145,7 +145,7 @@ if (btnGoogle) {
       isLoggingIn = true;
       say("Ø¨Ù†ÙØªØ­ Ù†Ø§ÙØ°Ø© Google...");
       await applyPersistence();
-      await signInWithRedirect(auth, new GoogleAuthProvider()); return;
+      const popupPromise = signInWithPopup(auth, new GoogleAuthProvider()); applyPersistence().catch(() => {}); let cred; try { cred = await popupPromise; } catch (e) { if (e && (e.code === "auth/popup-blocked" || e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request")) { say("المتصفح منع النافذة — هنكمل في نفس الصفحة..."); await signInWithRedirect(auth, new GoogleAuthProvider()); return; } throw e; }
       await ensureStudentDocs(cred.user);
       say("ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¨Ù€ Google â€” Ø£Ù‡Ù„Ø§Ù‹ Ø¨ÙŠÙƒ");
       location.href = "index.html";
@@ -259,6 +259,7 @@ if (btnFace) {
     await biometricUnlock();
   });
 }
+
 
 
 
