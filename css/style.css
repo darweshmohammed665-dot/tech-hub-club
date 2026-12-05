@@ -2297,3 +2297,25 @@ html[data-theme="dark"] .site-header{background:rgba(8,63,68,.55)!important;bord
   .bottom-nav a.active{color:#0E7C86;background:rgba(14,124,134,.12)}
   html[data-theme="dark"] .bottom-nav a.active{color:#f5bc35;background:rgba(245,188,53,.14)}
 }
+
+html[data-accent="orange"]{--teal:#F06423;--teal-dark:#7A2E0E;--yellow:#FF8A3D;--glow-amber:#FFD9C4;--glow-teal:#FFC9A8;--border:rgba(240,100,35,.2);--border-strong:rgba(240,100,35,.4)}
+html[data-accent="violet"]{--teal:#7C3AED;--teal-dark:#2E1065;--yellow:#DB2777;--glow-amber:#FBCFE8;--glow-teal:#DDD6FE;--border:rgba(124,58,237,.2);--border-strong:rgba(124,58,237,.4)}
+html[data-accent="green"]{--teal:#0E9F6E;--teal-dark:#064E3B;--yellow:#84CC16;--glow-amber:#D9F99D;--glow-teal:#A7F3D0;--border:rgba(14,159,110,.2);--border-strong:rgba(14,159,110,.4)}
+html[data-accent="blue"]{--teal:#2563EB;--teal-dark:#172554;--yellow:#38BDF8;--glow-amber:#BAE6FD;--glow-teal:#BFDBFE;--border:rgba(37,99,235,.2);--border-strong:rgba(37,99,235,.4)}
+html[data-accent] .brand-name{color:var(--teal)}
+html[data-accent] .btn-primary,html[data-accent] .btn-yellow{background:var(--yellow);color:#fff}
+html[data-accent="orange"] body::before{background:radial-gradient(circle,#FFD9C4 0%,transparent 70%)}
+html[data-accent="orange"] body::after{background:radial-gradient(circle,#FFC9A8 0%,transparent 70%)}
+.accent-picker{position:relative}
+.accent-btn{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.5);border:1.5px solid var(--border-strong);color:var(--teal);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.accent-menu{position:absolute;inset-inline-end:0;top:calc(100% + 10px);background:rgba(254,254,254,.9);backdrop-filter:blur(16px);border:1px solid var(--border-strong);border-radius:16px;box-shadow:0 18px 44px rgba(8,63,68,.18);padding:12px;display:flex;gap:10px;z-index:130}
+.accent-menu[hidden]{display:none}
+.accent-dot{width:32px;height:32px;border-radius:50%;border:2.5px solid transparent;cursor:pointer;padding:0}
+.accent-dot.active{border-color:#083F44;transform:scale(1.12)}
+html[data-theme="dark"] .accent-menu{background:rgba(8,63,68,.92)}
+@media (max-width:780px){
+  .bottom-nav{inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:26px;border:1px solid rgba(14,124,134,.22);padding:8px 6px}
+  .bottom-nav a.active{background:var(--teal);color:#fff}
+  html[data-theme="dark"] .bottom-nav a.active{background:var(--teal);color:#fff}
+  body{padding-bottom:96px}
+}
