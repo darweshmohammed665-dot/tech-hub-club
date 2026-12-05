@@ -2252,3 +2252,21 @@ img{max-width:100%}
   .floating-badge-bottom{bottom:10px!important;inset-inline-end:10px!important;inset-inline-start:auto!important}
   .floating-ico{width:28px!important;height:28px!important;flex:0 0 auto}
 }
+
+.site-header{position:sticky;top:0;z-index:100;background:rgba(254,254,254,.62)!important;backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid rgba(14,124,134,.16);box-shadow:0 8px 28px rgba(8,63,68,.10)}
+html[data-theme="dark"] .site-header{background:rgba(8,63,68,.55)!important;border-bottom-color:rgba(182,226,227,.18)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-top:8px;padding-bottom:8px}
+.brand{order:1}
+.header-actions{order:2;margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.nav-toggle{order:3}
+.main-nav{order:4;width:100%;display:flex;justify-content:center;gap:4px;padding-top:6px;border-top:1px solid rgba(14,124,134,.12)}
+.main-nav a{border-radius:999px;padding:7px 16px}
+.main-nav a.nav-active{background:rgba(14,124,134,.12)}
+.theme-toggle{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.5);border:1.5px solid rgba(14,124,134,.35);color:#0E7C86;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#navLogin{border-radius:999px;padding:9px 18px}
+@media (max-width:780px){
+  .main-nav{display:none}
+  .main-nav.open{display:flex;flex-direction:column;align-items:stretch;text-align:center}
+  .brand-logo{width:42px!important;height:42px!important}
+  .brand-en{font-size:1rem}
+}
