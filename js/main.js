@@ -79,6 +79,7 @@
 })();
 
 
+
 // Color theme picker (full themes)
 (function () {
   var savedAccent = localStorage.getItem("thc_accent");
@@ -114,64 +115,4 @@
     menu.querySelectorAll(".accent-item").forEach(function (d) { d.classList.toggle("active", d === item); });
     menu.hidden = true;
   });
-})();
-
-// Glass quick sheet (bottom sheet like mobile apps)
-(function () {
-  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function getCard() { try { return JSON.parse(localStorage.getItem("thc_user_card") || "null"); } catch (e) { return null; } }
-  var backdrop = document.createElement("div");
-  backdrop.className = "quick-sheet-backdrop";
-  backdrop.hidden = true;
-  var sheet = document.createElement("section");
-  sheet.className = "quick-sheet";
-  sheet.setAttribute("aria-label", "التنقل السريع");
-  sheet.hidden = true;
-  document.body.appendChild(backdrop);
-  document.body.appendChild(sheet);
-  function icon(path) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>'; }
-  function row(href, label, path) { return '<a class="quick-row" href="' + href + '"><span class="quick-ico">' + icon(path) + '</span><span>' + label + '</span><span class="quick-chevron">‹</span></a>'; }
-  function render() {
-    var card = getCard();
-    var html = '<div class="quick-handle"></div><div class="quick-head"><h2>التنقل السريع</h2><button class="quick-close" type="button" aria-label="إغلاق">×</button></div>';
-    if (card) {
-      var initial = (card.name || "؟").trim().charAt(0) || "؟";
-      html += '<div class="quick-user"><span class="quick-avatar">' + esc(initial) + '</span><span class="quick-user-text"><strong>' + esc(card.name) + '</strong><small>' + esc(card.email) + '</small></span><span class="quick-role">' + esc(card.role || "عضو") + '</span></div>';
-      html += row("profile.html", "ملفي الشخصي وحجوزاتي", '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>');
-      if (card.role === "أدمن" || card.role === "منظم") html += row("dashboard.html", card.role === "أدمن" ? "لوحة تحكم الأدمن" : "لوحة المنظم", '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>');
-    } else {
-      html += '<div class="quick-user"><span class="quick-avatar">؟</span><span class="quick-user-text"><strong>زائر</strong><small>سجّل دخولك عشان تحجز وتتابع فعالياتك</small></span><span class="quick-role">زائر</span></div>';
-      html += row("login.html", "تسجيل الدخول", '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>');
-      html += row("register.html", "إنشاء حساب", '<path d="M12 5v14M5 12h14"/>');
-    }
-    html += row("about.html", "عن النادي", '<path d="M3 10.5L12 3l9 7.5V21h-6v-6h-6v6H3z"/>');
-    html += row("contact.html", "تواصل معنا", '<path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>');
-    html += '<button class="quick-row quick-themes" type="button"><span class="quick-ico">' + icon('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/>') + '</span><span>سمات الألوان</span><span class="quick-chevron">‹</span></button>';
-    if (card) html += '<button class="quick-logout" type="button">تسجيل الخروج</button>';
-    sheet.innerHTML = html;
-    sheet.querySelector(".quick-close").addEventListener("click", closeSheet);
-    var logout = sheet.querySelector(".quick-logout");
-    if (logout) logout.addEventListener("click", function () { document.dispatchEvent(new CustomEvent("thc:logout")); });
-    var themes = sheet.querySelector(".quick-themes");
-    if (themes) themes.addEventListener("click", function () { closeSheet(); var b = document.querySelector(".accent-btn"); if (b) setTimeout(function () { b.click(); }, 80); });
-  }
-  function openSheet() { render(); backdrop.hidden = false; sheet.hidden = false; requestAnimationFrame(function () { backdrop.classList.add("open"); sheet.classList.add("open"); }); document.body.classList.add("quick-open"); }
-  function closeSheet() { backdrop.classList.remove("open"); sheet.classList.remove("open"); document.body.classList.remove("quick-open"); setTimeout(function () { backdrop.hidden = true; sheet.hidden = true; }, 300); }
-  backdrop.addEventListener("click", closeSheet);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.classList.contains("open")) closeSheet(); });
-  document.addEventListener("thc:user", function () { if (sheet.classList.contains("open")) render(); });
-  var contact = document.querySelector('.bottom-nav a[href="contact.html"]');
-  if (contact) {
-    var more = document.createElement("button");
-    more.type = "button";
-    more.className = "bottom-more";
-    more.innerHTML = icon('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>') + '<span>المزيد</span>';
-    more.addEventListener("click", openSheet);
-    contact.replaceWith(more);
-  }
-  document.addEventListener("click", function (e) {
-    var btn = e.target.closest(".user-btn");
-    if (btn && window.innerWidth <= 780) { e.preventDefault(); e.stopPropagation(); openSheet(); }
-  }, true);
-  window.__thcOpenQuickSheet = openSheet;
 })();
