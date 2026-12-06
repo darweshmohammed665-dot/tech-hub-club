@@ -2488,8 +2488,31 @@ body::after{animation:thcBgGlowB 13s ease-in-out infinite alternate}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .thc-anim,.hero-text>*,.floating-badge-top,.floating-badge-bottom,body::before,body::after,.hero-media-frame{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important}
+  .thc-anim,.hero-text>*,.floating-badge-top,.floating-badge-bottom,body::before,body::after,.hero-media-frame,.skeleton-card::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important}
 }
+
+/* Premium Skeleton Shimmer (Idea 3) */
+.skeleton-card{position:relative;overflow:hidden;min-height:190px;border-radius:var(--radius-card);background:var(--surface-glass);border:1px solid var(--border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.skeleton-card::before{content:"";position:absolute;inset:18px;border-radius:12px;background:linear-gradient(180deg,var(--surface-soft) 0%,var(--surface-soft) 44%,transparent 44%,transparent 54%,var(--surface-soft) 54%,var(--surface-soft) 72%,transparent 72%,transparent 80%,var(--surface-soft) 80%,var(--surface-soft) 94%,transparent 94%);opacity:.75}
+.skeleton-card::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.32) 50%,transparent 80%);animation:thcSkelShimmer 1.35s ease-in-out infinite}
+html[data-theme="dark"] .skeleton-card::after{background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.12) 50%,transparent 80%)}
+@keyframes thcSkelShimmer{100%{transform:translateX(100%)}}
+
+/* Glowing Emblem + Curtain Reveal Splash Screen (Ideas 1 & 4) */
+.thc-splash{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .62s cubic-bezier(.77,0,.175,1),opacity .5s ease}
+.thc-splash.thc-splash-hide{transform:translateY(-100%);opacity:0;pointer-events:none}
+.thc-splash-grid{position:absolute;inset:0;background-image:radial-gradient(var(--border-strong) 1.2px,transparent 1.2px);background-size:26px 26px;opacity:.45;mask-image:radial-gradient(circle at center,#000 25%,transparent 78%);-webkit-mask-image:radial-gradient(circle at center,#000 25%,transparent 78%)}
+.thc-splash-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:thcPopIn .45s cubic-bezier(.34,1.56,.64,1) forwards}
+.thc-splash-emblem{position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center}
+.thc-splash-ring{position:absolute;inset:0;border-radius:50%;padding:3px;background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:thcSpin 1.15s linear infinite}
+.thc-splash-logo-bg{width:80px;height:80px;border-radius:50%;background:#fff;padding:7px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px var(--border-strong)}
+.thc-splash-logo-bg img{width:100%;height:100%;object-fit:contain;display:block}
+.thc-splash-title{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.thc-splash-sub{font-size:.88rem;color:var(--text-muted);margin-top:-4px}
+.thc-splash-bar{width:170px;height:4px;border-radius:99px;background:var(--surface-soft);overflow:hidden;margin-top:6px}
+.thc-splash-fill{display:block;height:100%;width:0;border-radius:99px;background:var(--theme-gradient,linear-gradient(90deg,var(--teal),var(--yellow)));animation:thcLoadFill .9s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes thcSpin{to{transform:rotate(360deg)}}
+@keyframes thcLoadFill{to{width:100%}}
 html[data-accent] .hero-title .brand-highlight{background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-accent] .hero-title .brand-highlight::after{background:var(--theme-gradient,linear-gradient(90deg,var(--teal),var(--yellow)))}
 html[data-accent] .btn-primary,html[data-accent] .btn-yellow{background:var(--theme-gradient,var(--yellow));color:#fff;border:none;box-shadow:0 10px 26px var(--border-strong)}

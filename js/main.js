@@ -452,4 +452,29 @@
       }
     });
   }
+
+  // 7. Once-Per-Session Glowing Emblem + Curtain Reveal Splash Screen
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedMotion && !sessionStorage.getItem("thc_splashed")) {
+    sessionStorage.setItem("thc_splashed", "1");
+    var splash = document.createElement("div");
+    splash.className = "thc-splash";
+    splash.setAttribute("aria-hidden", "true");
+    splash.innerHTML =
+      '<div class="thc-splash-grid"></div>' +
+      '<div class="thc-splash-inner">' +
+        '<div class="thc-splash-emblem">' +
+          '<span class="thc-splash-ring"></span>' +
+          '<span class="thc-splash-logo-bg"><img src="assets/club-logo.png" alt="Tech Hub Club"></span>' +
+        '</div>' +
+        '<div class="thc-splash-title brand-en">Tech Hub Club</div>' +
+        '<div class="thc-splash-sub">نادي التكنولوجيا بالجامعة</div>' +
+        '<div class="thc-splash-bar"><span class="thc-splash-fill"></span></div>' +
+      '</div>';
+    document.body.appendChild(splash);
+    setTimeout(function () {
+      splash.classList.add("thc-splash-hide");
+      setTimeout(function () { splash.remove(); }, 650);
+    }, 950);
+  }
 })();
