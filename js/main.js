@@ -85,7 +85,6 @@
   var PATTERN_PREFIX = "thc_pattern_";
 
   var themes = [
-    { id: "crimson-red", name: "الأحمر الملكي", preview: "linear-gradient(135deg, #7f1d1d 0%, #dc2626 55%, #f87171 100%)", defaultMode: null },
     { id: "teal", name: "Ø§Ù„ØªØ±ÙƒÙˆØ§Ø²ÙŠ", preview: "linear-gradient(135deg, #083F44 0%, #0E7C86 55%, #f5bc35 100%)", defaultMode: null },
     { id: "dark-chrome", name: "ÙƒØ±ÙˆÙ… Ø¯Ø§ÙƒÙ†", preview: "linear-gradient(135deg, #1b1d21 0%, #4b5059 55%, #b8bec7 100%)", defaultMode: "dark" },
     { id: "liquid-chrome-3d", name: "ÙƒØ±ÙˆÙ… Ø³Ø§Ø¦Ù„ 3D", preview: "linear-gradient(135deg, #d7dce2 0%, #6b717a 32%, #0a0b0d 55%, #3d4148 82%, #7d838d 100%)", defaultMode: "dark" },
@@ -164,7 +163,6 @@
     return found.id;
   }
 
-  var savedAccent = localStorage.getItem(THEME_KEY) || "crimson-red";
   applyTheme(savedAccent, false);
 
   var actions = document.querySelector(".header-actions");
@@ -245,7 +243,6 @@
 
     var patDot = e.target.closest(".pattern-dot");
     if (patDot) {
-      var currentTheme = localStorage.getItem(THEME_KEY) || "crimson-red";
       var patId = patDot.getAttribute("data-pattern-id");
       var patVal = patId === "auto" ? "auto" : patDot.getAttribute("data-pattern");
       if (patVal === "auto") {
@@ -528,4 +525,5 @@
     requestAnimationFrame(stepSplash);
   }
 })();
+
 
