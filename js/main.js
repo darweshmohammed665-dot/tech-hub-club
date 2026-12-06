@@ -1,5 +1,5 @@
-// js/main.js — إعدادات عامة للموقع (Tech Hub Club)
-// الوضع الليلي/النهاري + قائمة الموبايل + أنيميشن الظهور مع السكرول
+﻿// js/main.js â€” Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø¹Ø§Ù…Ø© Ù„Ù„Ù…ÙˆÙ‚Ø¹ (Tech Hub Club)
+// Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ù„ÙŠÙ„ÙŠ/Ø§Ù„Ù†Ù‡Ø§Ø±ÙŠ + Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„ + Ø£Ù†ÙŠÙ…ÙŠØ´Ù† Ø§Ù„Ø¸Ù‡ÙˆØ± Ù…Ø¹ Ø§Ù„Ø³ÙƒØ±ÙˆÙ„
 (function () {
   const root = document.documentElement;
   const saved = localStorage.getItem("thc_theme");
@@ -17,7 +17,7 @@
     if (!toggle) return;
     const dark = root.getAttribute("data-theme") === "dark";
     toggle.innerHTML = dark ? SUN : MOON;
-    toggle.setAttribute("aria-label", dark ? "الوضع النهاري" : "الوضع الليلي");
+    toggle.setAttribute("aria-label", dark ? "Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ù†Ù‡Ø§Ø±ÙŠ" : "Ø§Ù„ÙˆØ¶Ø¹ Ø§Ù„Ù„ÙŠÙ„ÙŠ");
   }
 
   paintIcon();
@@ -30,7 +30,7 @@
     });
   }
 
-  // قائمة الموبايل
+  // Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„
   const navToggle = document.getElementById("navToggle");
   const mainNav = document.querySelector(".main-nav");
   if (navToggle && mainNav) {
@@ -40,7 +40,7 @@
     });
   }
 
-  // Scroll Reveal للسكاشن
+  // Scroll Reveal Ù„Ù„Ø³ÙƒØ§Ø´Ù†
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && reveals.length) {
     const observer = new IntersectionObserver(entries => {
@@ -62,15 +62,15 @@
   if (document.querySelector(".bottom-nav")) return;
   var page = location.pathname.split("/").pop() || "index.html";
   var items = [
-    ["index.html", "الرئيسية", '<path d="M3 10.5L12 3l9 7.5V21h-6v-6h-6v6H3z"/>'],
-    ["events.html", "الفعاليات", '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
-    ["index.html#news", "الأخبار", '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/>'],
-    ["members.html", "الأعضاء", '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/>'],
-    ["contact.html", "تواصل", '<path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>']
+    ["index.html", "Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©", '<path d="M3 10.5L12 3l9 7.5V21h-6v-6h-6v6H3z"/>'],
+    ["events.html", "Ø§Ù„ÙØ¹Ø§Ù„ÙŠØ§Øª", '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+    ["index.html#news", "Ø§Ù„Ø£Ø®Ø¨Ø§Ø±", '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7"/>'],
+    ["members.html", "Ø§Ù„Ø£Ø¹Ø¶Ø§Ø¡", '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/>'],
+    ["contact.html", "ØªÙˆØ§ØµÙ„", '<path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/>']
   ];
   var nav = document.createElement("nav");
   nav.className = "bottom-nav";
-  nav.setAttribute("aria-label", "التنقل السفلي");
+  nav.setAttribute("aria-label", "Ø§Ù„ØªÙ†Ù‚Ù„ Ø§Ù„Ø³ÙÙ„ÙŠ");
   nav.innerHTML = items.map(function (it) {
     var active = page === it[0] ? ' class="active"' : "";
     return '<a href="' + it[0] + '"' + active + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + it[2] + '</svg><span>' + it[1] + '</span></a>';
@@ -85,45 +85,46 @@
   var PATTERN_PREFIX = "thc_pattern_";
 
   var themes = [
-    { id: "teal", name: "التركوازي", preview: "linear-gradient(135deg, #083F44 0%, #0E7C86 55%, #f5bc35 100%)", defaultMode: null },
-    { id: "dark-chrome", name: "كروم داكن", preview: "linear-gradient(135deg, #1b1d21 0%, #4b5059 55%, #b8bec7 100%)", defaultMode: "dark" },
-    { id: "liquid-chrome-3d", name: "كروم سائل 3D", preview: "linear-gradient(135deg, #d7dce2 0%, #6b717a 32%, #0a0b0d 55%, #3d4148 82%, #7d838d 100%)", defaultMode: "dark" },
+    { id: "crimson-red", name: "الأحمر الملكي", preview: "linear-gradient(135deg, #7f1d1d 0%, #dc2626 55%, #f87171 100%)", defaultMode: null },
+    { id: "teal", name: "Ø§Ù„ØªØ±ÙƒÙˆØ§Ø²ÙŠ", preview: "linear-gradient(135deg, #083F44 0%, #0E7C86 55%, #f5bc35 100%)", defaultMode: null },
+    { id: "dark-chrome", name: "ÙƒØ±ÙˆÙ… Ø¯Ø§ÙƒÙ†", preview: "linear-gradient(135deg, #1b1d21 0%, #4b5059 55%, #b8bec7 100%)", defaultMode: "dark" },
+    { id: "liquid-chrome-3d", name: "ÙƒØ±ÙˆÙ… Ø³Ø§Ø¦Ù„ 3D", preview: "linear-gradient(135deg, #d7dce2 0%, #6b717a 32%, #0a0b0d 55%, #3d4148 82%, #7d838d 100%)", defaultMode: "dark" },
     { id: "dot-os", name: "Dot OS", preview: "linear-gradient(135deg, #ff5e3a 0%, #e11d74 52%, #7c3aed 100%)", defaultMode: null },
-    { id: "warm-amber", name: "إمبر دافئ", preview: "linear-gradient(135deg, #2b0f03 0%, #9a3412 52%, #ea7b30 100%)", defaultMode: "dark" },
-    { id: "opal", name: "أوبال", preview: "linear-gradient(135deg, #0d2b2b 0%, #2dd4bf 48%, #a855f7 100%)", defaultMode: null },
-    { id: "moving-glass", name: "زجاج متحرك", preview: "linear-gradient(135deg, #7e93a6 0%, #f3c68f 52%, #2c2824 100%)", defaultMode: null },
-    { id: "y2k-holo", name: "Y2K هولو", preview: "linear-gradient(135deg, #0f172a 0%, #38bdf8 46%, #c084fc 100%)", defaultMode: null },
+    { id: "warm-amber", name: "Ø¥Ù…Ø¨Ø± Ø¯Ø§ÙØ¦", preview: "linear-gradient(135deg, #2b0f03 0%, #9a3412 52%, #ea7b30 100%)", defaultMode: "dark" },
+    { id: "opal", name: "Ø£ÙˆØ¨Ø§Ù„", preview: "linear-gradient(135deg, #0d2b2b 0%, #2dd4bf 48%, #a855f7 100%)", defaultMode: null },
+    { id: "moving-glass", name: "Ø²Ø¬Ø§Ø¬ Ù…ØªØ­Ø±Ùƒ", preview: "linear-gradient(135deg, #7e93a6 0%, #f3c68f 52%, #2c2824 100%)", defaultMode: null },
+    { id: "y2k-holo", name: "Y2K Ù‡ÙˆÙ„Ùˆ", preview: "linear-gradient(135deg, #0f172a 0%, #38bdf8 46%, #c084fc 100%)", defaultMode: null },
     { id: "deerflow", name: "DeerFlow", preview: "linear-gradient(135deg, #9c7a62 0%, #140f0d 52%, #9f2213 100%)", defaultMode: "dark" },
-    { id: "y2k-reboot", name: "Y2K ريبوت", preview: "linear-gradient(135deg, #fce7f3 0%, #f472b6 50%, #c084fc 100%)", defaultMode: "light" },
-    { id: "warm-glass", name: "زجاج دافئ", preview: "linear-gradient(135deg, #fbd2c0 0%, #fb7b54 50%, #3d1b10 100%)", defaultMode: null },
-    { id: "y2k-glossy", name: "Y2K جلوسي", preview: "linear-gradient(135deg, #f1f5f9 0%, #7aa2d4 52%, #4f46e5 100%)", defaultMode: "light" },
-    { id: "thermal", name: "حراري", preview: "linear-gradient(135deg, #0284c7 0%, #22d3ee 32%, #facc15 68%, #ea580c 100%)", defaultMode: null },
-    { id: "glassy-blue", name: "أزرق زجاجي", preview: "linear-gradient(135deg, #bae6fd 0%, #60a5fa 48%, #1d4ed8 100%)", defaultMode: "light" },
-    { id: "dark-lime", name: "داكن وليموني", preview: "linear-gradient(135deg, #1b2407 0%, #65a30d 55%, #bef264 100%)", defaultMode: "dark" },
-    { id: "pastel-glass", name: "زجاج باستيل", preview: "linear-gradient(135deg, #fde2d8 0%, #e2d4f8 52%, #c7f0f5 100%)", defaultMode: "light" },
-    { id: "soft-mist", name: "ضباب ناعم", preview: "linear-gradient(135deg, #fb8a75 0%, #d8c4f2 52%, #6b72d6 100%)", defaultMode: "light" },
-    { id: "neon-run", name: "جري نيون", preview: "linear-gradient(135deg, #1c0f0a 0%, #7c2d12 50%, #ea580c 100%)", defaultMode: "dark" },
-    { id: "track", name: "مضمار", preview: "linear-gradient(135deg, #f8e1e4 0%, #f07b8b 52%, #c83349 100%)", defaultMode: "light" },
-    { id: "iron-gym", name: "جيم حديد", preview: "linear-gradient(135deg, #272716 0%, #856b0e 52%, #eab308 100%)", defaultMode: "dark" },
+    { id: "y2k-reboot", name: "Y2K Ø±ÙŠØ¨ÙˆØª", preview: "linear-gradient(135deg, #fce7f3 0%, #f472b6 50%, #c084fc 100%)", defaultMode: "light" },
+    { id: "warm-glass", name: "Ø²Ø¬Ø§Ø¬ Ø¯Ø§ÙØ¦", preview: "linear-gradient(135deg, #fbd2c0 0%, #fb7b54 50%, #3d1b10 100%)", defaultMode: null },
+    { id: "y2k-glossy", name: "Y2K Ø¬Ù„ÙˆØ³ÙŠ", preview: "linear-gradient(135deg, #f1f5f9 0%, #7aa2d4 52%, #4f46e5 100%)", defaultMode: "light" },
+    { id: "thermal", name: "Ø­Ø±Ø§Ø±ÙŠ", preview: "linear-gradient(135deg, #0284c7 0%, #22d3ee 32%, #facc15 68%, #ea580c 100%)", defaultMode: null },
+    { id: "glassy-blue", name: "Ø£Ø²Ø±Ù‚ Ø²Ø¬Ø§Ø¬ÙŠ", preview: "linear-gradient(135deg, #bae6fd 0%, #60a5fa 48%, #1d4ed8 100%)", defaultMode: "light" },
+    { id: "dark-lime", name: "Ø¯Ø§ÙƒÙ† ÙˆÙ„ÙŠÙ…ÙˆÙ†ÙŠ", preview: "linear-gradient(135deg, #1b2407 0%, #65a30d 55%, #bef264 100%)", defaultMode: "dark" },
+    { id: "pastel-glass", name: "Ø²Ø¬Ø§Ø¬ Ø¨Ø§Ø³ØªÙŠÙ„", preview: "linear-gradient(135deg, #fde2d8 0%, #e2d4f8 52%, #c7f0f5 100%)", defaultMode: "light" },
+    { id: "soft-mist", name: "Ø¶Ø¨Ø§Ø¨ Ù†Ø§Ø¹Ù…", preview: "linear-gradient(135deg, #fb8a75 0%, #d8c4f2 52%, #6b72d6 100%)", defaultMode: "light" },
+    { id: "neon-run", name: "Ø¬Ø±ÙŠ Ù†ÙŠÙˆÙ†", preview: "linear-gradient(135deg, #1c0f0a 0%, #7c2d12 50%, #ea580c 100%)", defaultMode: "dark" },
+    { id: "track", name: "Ù…Ø¶Ù…Ø§Ø±", preview: "linear-gradient(135deg, #f8e1e4 0%, #f07b8b 52%, #c83349 100%)", defaultMode: "light" },
+    { id: "iron-gym", name: "Ø¬ÙŠÙ… Ø­Ø¯ÙŠØ¯", preview: "linear-gradient(135deg, #272716 0%, #856b0e 52%, #eab308 100%)", defaultMode: "dark" },
     { id: "biphoria", name: "BiPhoria", preview: "linear-gradient(135deg, #ec4899 0%, #9333ea 50%, #3b82f6 100%)", defaultMode: "dark" },
-    { id: "abstract-3d", name: "3D مجرد", preview: "linear-gradient(135deg, #fda481 0%, #f472b6 52%, #9333ea 100%)", defaultMode: null },
-    { id: "clean-ui", name: "UI نظيف", preview: "linear-gradient(135deg, #ffffff 0%, #eef2ff 54%, #6384ff 100%)", defaultMode: "light" },
+    { id: "abstract-3d", name: "3D Ù…Ø¬Ø±Ø¯", preview: "linear-gradient(135deg, #fda481 0%, #f472b6 52%, #9333ea 100%)", defaultMode: null },
+    { id: "clean-ui", name: "UI Ù†Ø¸ÙŠÙ", preview: "linear-gradient(135deg, #ffffff 0%, #eef2ff 54%, #6384ff 100%)", defaultMode: "light" },
     { id: "y2k", name: "Y2K", preview: "linear-gradient(135deg, #fff1f8 0%, #f9a8d4 52%, #c084fc 100%)", defaultMode: "light" },
-    { id: "silver-chrome", name: "سيلفر كروم", preview: "linear-gradient(135deg, #ffffff 0%, #cbd5e1 52%, #64748b 100%)", defaultMode: "light" }
+    { id: "silver-chrome", name: "Ø³ÙŠÙ„ÙØ± ÙƒØ±ÙˆÙ…", preview: "linear-gradient(135deg, #ffffff 0%, #cbd5e1 52%, #64748b 100%)", defaultMode: "light" }
   ];
 
   var patternColors = [
-    { id: "auto", label: "تلقائي", color: "conic-gradient(#0E7C86, #7C3AED, #EC4899, #F97316, #0E7C86)" },
-    { id: "red", label: "أحمر", color: "#EF4444" },
-    { id: "violet", label: "بنفسجي", color: "#A855F7" },
-    { id: "pink", label: "وردي", color: "#EC4899" },
-    { id: "orange", label: "برتقالي", color: "#F97316" },
-    { id: "cyan", label: "سماوي", color: "#06B6D4" },
-    { id: "lime", label: "ليموني", color: "#A3E635" },
-    { id: "blue", label: "أزرق", color: "#3B82F6" },
-    { id: "gold", label: "ذهبي", color: "#EAB308" },
-    { id: "emerald", label: "زمردي", color: "#10B981" },
-    { id: "slate", label: "رمادي", color: "#64748B" }
+    { id: "auto", label: "ØªÙ„Ù‚Ø§Ø¦ÙŠ", color: "conic-gradient(#0E7C86, #7C3AED, #EC4899, #F97316, #0E7C86)" },
+    { id: "red", label: "Ø£Ø­Ù…Ø±", color: "#EF4444" },
+    { id: "violet", label: "Ø¨Ù†ÙØ³Ø¬ÙŠ", color: "#A855F7" },
+    { id: "pink", label: "ÙˆØ±Ø¯ÙŠ", color: "#EC4899" },
+    { id: "orange", label: "Ø¨Ø±ØªÙ‚Ø§Ù„ÙŠ", color: "#F97316" },
+    { id: "cyan", label: "Ø³Ù…Ø§ÙˆÙŠ", color: "#06B6D4" },
+    { id: "lime", label: "Ù„ÙŠÙ…ÙˆÙ†ÙŠ", color: "#A3E635" },
+    { id: "blue", label: "Ø£Ø²Ø±Ù‚", color: "#3B82F6" },
+    { id: "gold", label: "Ø°Ù‡Ø¨ÙŠ", color: "#EAB308" },
+    { id: "emerald", label: "Ø²Ù…Ø±Ø¯ÙŠ", color: "#10B981" },
+    { id: "slate", label: "Ø±Ù…Ø§Ø¯ÙŠ", color: "#64748B" }
   ];
 
   function applyPatternColor(themeId, colorVal) {
@@ -163,7 +164,7 @@
     return found.id;
   }
 
-  var savedAccent = localStorage.getItem(THEME_KEY) || "teal";
+  var savedAccent = localStorage.getItem(THEME_KEY) || "crimson-red";
   applyTheme(savedAccent, false);
 
   var actions = document.querySelector(".header-actions");
@@ -172,13 +173,13 @@
   var wrap = document.createElement("span");
   wrap.className = "accent-picker";
   wrap.innerHTML =
-    '<button class="accent-btn" type="button" aria-label="سمات المظهر" title="سمات المظهر">' +
+    '<button class="accent-btn" type="button" aria-label="Ø³Ù…Ø§Øª Ø§Ù„Ù…Ø¸Ù‡Ø±" title="Ø³Ù…Ø§Øª Ø§Ù„Ù…Ø¸Ù‡Ø±">' +
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg>' +
     '</button>' +
     '<div class="accent-menu" hidden>' +
       '<div class="theme-studio-head">' +
-        '<strong>سمات المظهر</strong>' +
-        '<span class="theme-studio-count">' + themes.length + ' سمة</span>' +
+        '<strong>Ø³Ù…Ø§Øª Ø§Ù„Ù…Ø¸Ù‡Ø±</strong>' +
+        '<span class="theme-studio-count">' + themes.length + ' Ø³Ù…Ø©</span>' +
       '</div>' +
       '<div class="theme-cards-grid">' +
         themes.map(function (t) {
@@ -190,7 +191,7 @@
         }).join("") +
       '</div>' +
       '<div class="pattern-section">' +
-        '<div class="pattern-title">لون النمط (يتغير لكل نمط على حدة)</div>' +
+        '<div class="pattern-title">Ù„ÙˆÙ† Ø§Ù„Ù†Ù…Ø· (ÙŠØªØºÙŠØ± Ù„ÙƒÙ„ Ù†Ù…Ø· Ø¹Ù„Ù‰ Ø­Ø¯Ø©)</div>' +
         '<div class="pattern-dots">' +
           patternColors.map(function (p) {
             return '<button class="pattern-dot" type="button" data-pattern="' + p.color + '" data-pattern-id="' + p.id + '" title="' + p.label + '" style="background:' + p.color + '"></button>';
@@ -234,7 +235,7 @@
       });
       syncPatternDots(applied);
       var themeObj = themes.find(function (t) { return t.id === applied; });
-      if (window.thcToast && themeObj) window.thcToast('تم تطبيق سمة "' + themeObj.name + '"');
+      if (window.thcToast && themeObj) window.thcToast('ØªÙ… ØªØ·Ø¨ÙŠÙ‚ Ø³Ù…Ø© "' + themeObj.name + '"');
       var profLabel = document.getElementById("profileThemeName");
       var profSwatch = document.getElementById("profileThemeSwatch");
       if (profLabel && themeObj) profLabel.textContent = themeObj.name;
@@ -244,7 +245,7 @@
 
     var patDot = e.target.closest(".pattern-dot");
     if (patDot) {
-      var currentTheme = localStorage.getItem(THEME_KEY) || "teal";
+      var currentTheme = localStorage.getItem(THEME_KEY) || "crimson-red";
       var patId = patDot.getAttribute("data-pattern-id");
       var patVal = patId === "auto" ? "auto" : patDot.getAttribute("data-pattern");
       if (patVal === "auto") {
@@ -254,7 +255,7 @@
       }
       applyPatternColor(currentTheme, patVal);
       syncPatternDots(currentTheme);
-      if (window.thcToast) window.thcToast("تم تحديث لون النمط");
+      if (window.thcToast) window.thcToast("ØªÙ… ØªØ­Ø¯ÙŠØ« Ù„ÙˆÙ† Ø§Ù„Ù†Ù…Ø·");
     }
   });
 })();
@@ -312,7 +313,7 @@
             '<path class="thc-check-mark" d="M20 33l8.5 8.5L45 24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' +
           '</svg>' +
         '</div>' +
-        '<h3>' + (title || "تم بنجاح!") + '</h3>' +
+        '<h3>' + (title || "ØªÙ… Ø¨Ù†Ø¬Ø§Ø­!") + '</h3>' +
         (subtitle ? '<p>' + subtitle + '</p>' : '') +
       '</div>';
     document.body.appendChild(overlay);
@@ -425,22 +426,22 @@
     }
   }
 
-  // 6. Smart Addition in Profile Page: "مظهرك المفضل" Theme Shortcut Card
+  // 6. Smart Addition in Profile Page: "Ù…Ø¸Ù‡Ø±Ùƒ Ø§Ù„Ù…ÙØ¶Ù„" Theme Shortcut Card
   var bioBtn = document.getElementById("enableBioBtn");
   if (bioBtn && bioBtn.closest(".info-card") && !document.getElementById("profileThemeCard")) {
     var curId = localStorage.getItem("thc_accent") || "teal";
     var activeCard = document.querySelector('.theme-card-btn[data-accent="' + curId + '"]');
-    var curName = activeCard ? activeCard.querySelector(".theme-card-name").textContent : "التركوازي";
+    var curName = activeCard ? activeCard.querySelector(".theme-card-name").textContent : "Ø§Ù„ØªØ±ÙƒÙˆØ§Ø²ÙŠ";
     var curBg = activeCard ? activeCard.querySelector(".theme-card-swatch").style.background : "linear-gradient(135deg, #083F44, #0E7C86, #f5bc35)";
     var sec = document.createElement("section");
     sec.className = "info-card";
     sec.id = "profileThemeCard";
     sec.innerHTML =
-      '<h2 class="section-title">مظهرك المفضل</h2>' +
-      '<p class="muted" style="margin-bottom:14px;">السمة الحالية: <strong id="profileThemeName">' + curName + '</strong></p>' +
+      '<h2 class="section-title">Ù…Ø¸Ù‡Ø±Ùƒ Ø§Ù„Ù…ÙØ¶Ù„</h2>' +
+      '<p class="muted" style="margin-bottom:14px;">Ø§Ù„Ø³Ù…Ø© Ø§Ù„Ø­Ø§Ù„ÙŠØ©: <strong id="profileThemeName">' + curName + '</strong></p>' +
       '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
         '<span id="profileThemeSwatch" style="width:54px;height:34px;border-radius:10px;display:inline-block;border:1.5px solid var(--border-strong);background:' + curBg + '"></span>' +
-        '<button id="openThemeFromProfile" class="btn btn-outline btn-small" type="button">تغيير السمة واللون ✨</button>' +
+        '<button id="openThemeFromProfile" class="btn btn-outline btn-small" type="button">ØªØºÙŠÙŠØ± Ø§Ù„Ø³Ù…Ø© ÙˆØ§Ù„Ù„ÙˆÙ† âœ¨</button>' +
       '</div>';
     bioBtn.closest(".info-card").insertAdjacentElement("afterend", sec);
     document.getElementById("openThemeFromProfile").addEventListener("click", function (e) {
@@ -462,7 +463,7 @@
     splash.innerHTML =
       '<div class="thc-splash-grid"></div>' +
       '<div class="thc-splash-aurora"></div>' +
-      '<button type="button" class="thc-splash-skip">تخطي ↵</button>' +
+      '<button type="button" class="thc-splash-skip">ØªØ®Ø·ÙŠ â†µ</button>' +
       '<div class="thc-splash-inner">' +
         '<div class="thc-splash-stage">' +
           '<span class="thc-pulse-wave"></span>' +
@@ -473,7 +474,7 @@
           '<span class="thc-splash-logo-bg"><img src="assets/club-logo.png" alt="Tech Hub Club"></span>' +
         '</div>' +
         '<div class="thc-splash-title brand-en">Tech Hub Club</div>' +
-        '<div class="thc-splash-status" id="thcSplashStatus">تهيئة بيئة النادي الرقمية...</div>' +
+        '<div class="thc-splash-status" id="thcSplashStatus">ØªÙ‡ÙŠØ¦Ø© Ø¨ÙŠØ¦Ø© Ø§Ù„Ù†Ø§Ø¯ÙŠ Ø§Ù„Ø±Ù‚Ù…ÙŠØ©...</div>' +
         '<div class="thc-splash-progress-wrap">' +
           '<div class="thc-splash-bar"><span class="thc-splash-fill" id="thcSplashFill"></span></div>' +
           '<span class="thc-splash-pct brand-en" id="thcSplashPct">0%</span>' +
@@ -482,10 +483,10 @@
     document.body.appendChild(splash);
 
     var stages = [
-      [0, "تهيئة بيئة النادي الرقمية..."],
-      [28, "تحميل الفعاليات وورش العمل..."],
-      [58, "تجهيز السمات والتأثيرات البصرية..."],
-      [86, "أهلاً بيك في Tech Hub Club ✨"]
+      [0, "ØªÙ‡ÙŠØ¦Ø© Ø¨ÙŠØ¦Ø© Ø§Ù„Ù†Ø§Ø¯ÙŠ Ø§Ù„Ø±Ù‚Ù…ÙŠØ©..."],
+      [28, "ØªØ­Ù…ÙŠÙ„ Ø§Ù„ÙØ¹Ø§Ù„ÙŠØ§Øª ÙˆÙˆØ±Ø´ Ø§Ù„Ø¹Ù…Ù„..."],
+      [58, "ØªØ¬Ù‡ÙŠØ² Ø§Ù„Ø³Ù…Ø§Øª ÙˆØ§Ù„ØªØ£Ø«ÙŠØ±Ø§Øª Ø§Ù„Ø¨ØµØ±ÙŠØ©..."],
+      [86, "Ø£Ù‡Ù„Ø§Ù‹ Ø¨ÙŠÙƒ ÙÙŠ Tech Hub Club âœ¨"]
     ];
     var fillEl = document.getElementById("thcSplashFill");
     var pctEl = document.getElementById("thcSplashPct");
@@ -527,3 +528,4 @@
     requestAnimationFrame(stepSplash);
   }
 })();
+
