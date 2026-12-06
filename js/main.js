@@ -173,7 +173,7 @@
   wrap.className = "accent-picker";
   wrap.innerHTML =
     '<button class="accent-btn" type="button" aria-label="سمات المظهر" title="سمات المظهر">' +
-      '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21c4 0 4-3 1.5-3.5"/></svg>' +
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg>' +
     '</button>' +
     '<div class="accent-menu" hidden>' +
       '<div class="theme-studio-head">' +
@@ -235,6 +235,10 @@
       syncPatternDots(applied);
       var themeObj = themes.find(function (t) { return t.id === applied; });
       if (window.thcToast && themeObj) window.thcToast('تم تطبيق سمة "' + themeObj.name + '"');
+      var profLabel = document.getElementById("profileThemeName");
+      var profSwatch = document.getElementById("profileThemeSwatch");
+      if (profLabel && themeObj) profLabel.textContent = themeObj.name;
+      if (profSwatch && themeObj) profSwatch.style.background = themeObj.preview;
       return;
     }
 
@@ -419,5 +423,33 @@
       }, { threshold: 0.65, rootMargin: "-12% 0px -18% 0px" });
       touchCards.forEach(function (c) { focusObs.observe(c); });
     }
+  }
+
+  // 6. Smart Addition in Profile Page: "مظهرك المفضل" Theme Shortcut Card
+  var bioBtn = document.getElementById("enableBioBtn");
+  if (bioBtn && bioBtn.closest(".info-card") && !document.getElementById("profileThemeCard")) {
+    var curId = localStorage.getItem("thc_accent") || "teal";
+    var activeCard = document.querySelector('.theme-card-btn[data-accent="' + curId + '"]');
+    var curName = activeCard ? activeCard.querySelector(".theme-card-name").textContent : "التركوازي";
+    var curBg = activeCard ? activeCard.querySelector(".theme-card-swatch").style.background : "linear-gradient(135deg, #083F44, #0E7C86, #f5bc35)";
+    var sec = document.createElement("section");
+    sec.className = "info-card";
+    sec.id = "profileThemeCard";
+    sec.innerHTML =
+      '<h2 class="section-title">مظهرك المفضل</h2>' +
+      '<p class="muted" style="margin-bottom:14px;">السمة الحالية: <strong id="profileThemeName">' + curName + '</strong></p>' +
+      '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
+        '<span id="profileThemeSwatch" style="width:54px;height:34px;border-radius:10px;display:inline-block;border:1.5px solid var(--border-strong);background:' + curBg + '"></span>' +
+        '<button id="openThemeFromProfile" class="btn btn-outline btn-small" type="button">تغيير السمة واللون ✨</button>' +
+      '</div>';
+    bioBtn.closest(".info-card").insertAdjacentElement("afterend", sec);
+    document.getElementById("openThemeFromProfile").addEventListener("click", function (e) {
+      e.stopPropagation();
+      var ab = document.querySelector(".accent-btn");
+      if (ab) {
+        ab.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
   }
 })();

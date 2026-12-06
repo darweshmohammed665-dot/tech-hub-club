@@ -107,7 +107,7 @@ async function finish(user) {
   }
   say("اتعمل حسابك — أهلا بيك في Tech Hub Club");
   if (window.thcCelebrate) {
-    window.thcCelebrate("تم إنشاء حسابك بنجاح!", "أهلاً بيك في مجتمع Tech Hub Club", "index.html");
+    window.thcCelebrate("تم إنشاء حسابك بنجاح!", "أهلاً بيك في Tech Hub Club — تقدر تخصّص مظهرك من أيقونة السمات ✨", "index.html");
   } else {
     location.href = "index.html";
   }
