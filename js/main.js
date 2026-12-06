@@ -453,28 +453,77 @@
     });
   }
 
-  // 7. Once-Per-Session Glowing Emblem + Curtain Reveal Splash Screen
+  // 7. Creative 5-Second Orbital Boot Splash Screen (Once per session, with Skip)
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reducedMotion && !sessionStorage.getItem("thc_splashed")) {
     sessionStorage.setItem("thc_splashed", "1");
     var splash = document.createElement("div");
     splash.className = "thc-splash";
-    splash.setAttribute("aria-hidden", "true");
     splash.innerHTML =
       '<div class="thc-splash-grid"></div>' +
+      '<div class="thc-splash-aurora"></div>' +
+      '<button type="button" class="thc-splash-skip">تخطي ↵</button>' +
       '<div class="thc-splash-inner">' +
-        '<div class="thc-splash-emblem">' +
-          '<span class="thc-splash-ring"></span>' +
+        '<div class="thc-splash-stage">' +
+          '<span class="thc-pulse-wave"></span>' +
+          '<span class="thc-pulse-wave thc-pulse-wave-2"></span>' +
+          '<span class="thc-orbit thc-orbit-1"><span class="thc-sat"></span></span>' +
+          '<span class="thc-orbit thc-orbit-2"><span class="thc-sat"></span></span>' +
+          '<span class="thc-orbit thc-orbit-3"></span>' +
           '<span class="thc-splash-logo-bg"><img src="assets/club-logo.png" alt="Tech Hub Club"></span>' +
         '</div>' +
         '<div class="thc-splash-title brand-en">Tech Hub Club</div>' +
-        '<div class="thc-splash-sub">نادي التكنولوجيا بالجامعة</div>' +
-        '<div class="thc-splash-bar"><span class="thc-splash-fill"></span></div>' +
+        '<div class="thc-splash-status" id="thcSplashStatus">تهيئة بيئة النادي الرقمية...</div>' +
+        '<div class="thc-splash-progress-wrap">' +
+          '<div class="thc-splash-bar"><span class="thc-splash-fill" id="thcSplashFill"></span></div>' +
+          '<span class="thc-splash-pct brand-en" id="thcSplashPct">0%</span>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(splash);
-    setTimeout(function () {
+
+    var stages = [
+      [0, "تهيئة بيئة النادي الرقمية..."],
+      [28, "تحميل الفعاليات وورش العمل..."],
+      [58, "تجهيز السمات والتأثيرات البصرية..."],
+      [86, "أهلاً بيك في Tech Hub Club ✨"]
+    ];
+    var fillEl = document.getElementById("thcSplashFill");
+    var pctEl = document.getElementById("thcSplashPct");
+    var statusEl = document.getElementById("thcSplashStatus");
+    var closed = false;
+
+    function closeSplash() {
+      if (closed) return;
+      closed = true;
       splash.classList.add("thc-splash-hide");
-      setTimeout(function () { splash.remove(); }, 650);
-    }, 950);
+      setTimeout(function () { splash.remove(); }, 700);
+    }
+
+    splash.querySelector(".thc-splash-skip").addEventListener("click", closeSplash);
+
+    var totalMs = 4800;
+    var startT = performance.now();
+    function stepSplash(now) {
+      if (closed) return;
+      var p = Math.min(1, (now - startT) / totalMs);
+      var eased = 1 - Math.pow(1 - p, 2.2);
+      var pct = Math.round(eased * 100);
+      if (fillEl) fillEl.style.width = pct + "%";
+      if (pctEl) pctEl.textContent = pct + "%";
+      for (var i = stages.length - 1; i >= 0; i--) {
+        if (pct >= stages[i][0]) {
+          if (statusEl && statusEl.textContent !== stages[i][1]) {
+            statusEl.textContent = stages[i][1];
+          }
+          break;
+        }
+      }
+      if (p < 1) {
+        requestAnimationFrame(stepSplash);
+      } else {
+        setTimeout(closeSplash, 220);
+      }
+    }
+    requestAnimationFrame(stepSplash);
   }
 })();

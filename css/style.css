@@ -2498,21 +2498,40 @@ body::after{animation:thcBgGlowB 13s ease-in-out infinite alternate}
 html[data-theme="dark"] .skeleton-card::after{background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.12) 50%,transparent 80%)}
 @keyframes thcSkelShimmer{100%{transform:translateX(100%)}}
 
-/* Glowing Emblem + Curtain Reveal Splash Screen (Ideas 1 & 4) */
-.thc-splash{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .62s cubic-bezier(.77,0,.175,1),opacity .5s ease}
-.thc-splash.thc-splash-hide{transform:translateY(-100%);opacity:0;pointer-events:none}
-.thc-splash-grid{position:absolute;inset:0;background-image:radial-gradient(var(--border-strong) 1.2px,transparent 1.2px);background-size:26px 26px;opacity:.45;mask-image:radial-gradient(circle at center,#000 25%,transparent 78%);-webkit-mask-image:radial-gradient(circle at center,#000 25%,transparent 78%)}
-.thc-splash-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:thcPopIn .45s cubic-bezier(.34,1.56,.64,1) forwards}
-.thc-splash-emblem{position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center}
-.thc-splash-ring{position:absolute;inset:0;border-radius:50%;padding:3px;background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:thcSpin 1.15s linear infinite}
-.thc-splash-logo-bg{width:80px;height:80px;border-radius:50%;background:#fff;padding:7px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px var(--border-strong)}
-.thc-splash-logo-bg img{width:100%;height:100%;object-fit:contain;display:block}
-.thc-splash-title{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));-webkit-background-clip:text;background-clip:text;color:transparent}
-.thc-splash-sub{font-size:.88rem;color:var(--text-muted);margin-top:-4px}
-.thc-splash-bar{width:170px;height:4px;border-radius:99px;background:var(--surface-soft);overflow:hidden;margin-top:6px}
-.thc-splash-fill{display:block;height:100%;width:0;border-radius:99px;background:var(--theme-gradient,linear-gradient(90deg,var(--teal),var(--yellow)));animation:thcLoadFill .9s cubic-bezier(.22,1,.36,1) forwards}
+/* Creative 5-Second Orbital Boot Splash Screen */
+.thc-splash{position:fixed;inset:0;z-index:2000;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .7s cubic-bezier(.77,0,.175,1),opacity .55s ease,filter .55s ease}
+.thc-splash.thc-splash-hide{transform:translateY(-100%) scale(1.03);opacity:0;filter:blur(8px);pointer-events:none}
+.thc-splash-grid{position:absolute;inset:0;background-image:radial-gradient(var(--border-strong) 1.3px,transparent 1.3px);background-size:28px 28px;opacity:.5;mask-image:radial-gradient(circle at center,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(circle at center,#000 20%,transparent 75%)}
+.thc-splash-aurora{position:absolute;width:min(520px,92vw);height:min(520px,92vw);border-radius:50%;background:radial-gradient(circle,var(--glow-teal) 0%,var(--glow-amber) 38%,transparent 70%);filter:blur(70px);opacity:.38;animation:thcAurora 4.5s ease-in-out infinite alternate}
+@keyframes thcAurora{0%{transform:scale(.92) rotate(0deg)}100%{transform:scale(1.14) rotate(25deg)}}
+
+.thc-splash-skip{position:absolute;top:20px;inset-inline-end:20px;z-index:3;background:var(--surface-glass);backdrop-filter:blur(12px);border:1px solid var(--border-strong);color:var(--text-muted);padding:6px 14px;border-radius:999px;font-family:'Readex Pro',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:color .2s ease,border-color .2s ease,transform .15s ease}
+.thc-splash-skip:hover{color:var(--teal);border-color:var(--teal);transform:translateY(-1px)}
+
+.thc-splash-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:20px;animation:thcPopIn .55s cubic-bezier(.34,1.56,.64,1) forwards}
+.thc-splash-stage{position:relative;width:156px;height:156px;display:flex;align-items:center;justify-content:center}
+.thc-pulse-wave{position:absolute;inset:18px;border-radius:50%;border:1.5px solid var(--teal);opacity:0;animation:thcRadar 2.4s ease-out infinite}
+.thc-pulse-wave-2{animation-delay:1.2s;border-color:var(--yellow)}
+@keyframes thcRadar{0%{transform:scale(.75);opacity:.65}100%{transform:scale(1.55);opacity:0}}
+
+.thc-orbit{position:absolute;border-radius:50%;border:1.5px dashed var(--border-strong)}
+.thc-orbit-1{inset:4px;animation:thcSpin 5s linear infinite}
+.thc-orbit-2{inset:16px;border-style:solid;border-color:transparent;border-top-color:var(--teal);border-bottom-color:var(--yellow);animation:thcSpinRev 2.6s linear infinite}
+.thc-orbit-3{inset:27px;border-style:dotted;border-color:var(--teal);opacity:.55;animation:thcSpin 8s linear infinite}
+.thc-sat{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--yellow);box-shadow:0 0 12px var(--yellow),0 0 22px var(--teal)}
+.thc-orbit-2 .thc-sat{background:var(--teal);width:8px;height:8px;top:-4px;margin-left:-4px}
 @keyframes thcSpin{to{transform:rotate(360deg)}}
-@keyframes thcLoadFill{to{width:100%}}
+@keyframes thcSpinRev{to{transform:rotate(-360deg)}}
+
+.thc-splash-logo-bg{position:relative;z-index:2;width:82px;height:82px;border-radius:50%;background:#fff;padding:7px;display:flex;align-items:center;justify-content:center;border:2px solid var(--teal);box-shadow:0 12px 36px var(--border-strong)}
+.thc-splash-logo-bg img{width:100%;height:100%;object-fit:contain;display:block}
+
+.thc-splash-title{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;letter-spacing:-.02em;background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:thcShimmer 3s linear infinite}
+.thc-splash-status{font-size:.94rem;font-weight:500;color:var(--text-muted);min-height:1.5em;transition:opacity .2s ease}
+.thc-splash-progress-wrap{display:flex;align-items:center;gap:10px;width:min(260px,78vw)}
+.thc-splash-bar{flex:1;height:6px;border-radius:99px;background:var(--surface-soft);overflow:hidden;border:1px solid var(--border)}
+.thc-splash-fill{display:block;height:100%;width:0;border-radius:99px;background:var(--theme-gradient,linear-gradient(90deg,var(--teal),var(--yellow)));box-shadow:0 0 12px var(--border-strong)}
+.thc-splash-pct{font-size:.86rem;font-weight:700;color:var(--teal);min-width:38px;text-align:end}
 html[data-accent] .hero-title .brand-highlight{background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-accent] .hero-title .brand-highlight::after{background:var(--theme-gradient,linear-gradient(90deg,var(--teal),var(--yellow)))}
 html[data-accent] .btn-primary,html[data-accent] .btn-yellow{background:var(--theme-gradient,var(--yellow));color:#fff;border:none;box-shadow:0 10px 26px var(--border-strong)}
