@@ -2648,3 +2648,6 @@ html[data-accent="silver-chrome"]{--bg:#F4F6F9;--surface:#FFFFFF;--surface-soft:
 html[data-accent="silver-chrome"][data-theme="dark"]{--bg:#0E1116;--surface:#181D25;--surface-soft:rgba(203,213,225,.14);--surface-glass:rgba(20,25,33,.84);--text:#F8FAFC;--text-muted:rgba(203,213,225,.76);--teal:#CBD5E1;--teal-dark:#FFFFFF;--yellow:#94A3B8;--glow-amber:#475569;--glow-teal:#94A3B8;--border:rgba(203,213,225,.20);--border-strong:rgba(203,213,225,.38)}
 
 
+
+.accent-btn{background:linear-gradient(135deg,#0E7C86,#f5bc35)!important;color:#083F44!important;border:2px solid #0E7C86!important;flex:0 0 auto}
+@media(max-width:780px){.accent-btn{width:34px!important;height:34px!important}}
