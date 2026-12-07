@@ -1,4 +1,4 @@
-// js/members.js — صفحة الأعضاء (صفحة مروان + ربط Firebase بتاع درويش)
+﻿// js/members.js — صفحة الأعضاء (صفحة مروان + ربط Firebase بتاع درويش)
 import { db } from "./firebase-config.js";
 import {
   collection, getDocs
@@ -33,7 +33,7 @@ async function loadMembers() {
 
     for (const member of members) {
       const card = template.content.firstElementChild.cloneNode(true);
-      card.querySelector(".avatar").textContent = initials(member.name);
+      const av = card.querySelector(".avatar"); if (member.photo) { av.innerHTML = "<img class=avatar-photo alt=member>"; av.querySelector("img").src = member.photo; } else { av.textContent = initials(member.name); }
       card.querySelector(".member-name").textContent = member.name || "عضو النادي";
       card.querySelector(".member-role").textContent = member.role || "عضو";
       const trackEl = card.querySelector(".member-track");
@@ -49,3 +49,4 @@ async function loadMembers() {
 }
 
 loadMembers();
+
