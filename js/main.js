@@ -1,4 +1,4 @@
-// js/main.js — إعدادات عامة للموقع (Tech Hub Club)
+﻿// js/main.js — إعدادات عامة للموقع (Tech Hub Club)
 // الوضع الليلي/النهاري + قائمة الموبايل + أنيميشن الظهور مع السكرول
 (function () {
   const root = document.documentElement;
@@ -163,7 +163,7 @@
     return found.id;
   }
 
-  applyTheme(savedAccent, false);
+  var savedAccent = localStorage.getItem(THEME_KEY) || "teal"; var currentTheme = savedAccent; applyTheme(savedAccent, false);
 
   var actions = document.querySelector(".header-actions");
   if (!actions || document.querySelector(".accent-picker")) return;
@@ -227,7 +227,7 @@
     var card = e.target.closest(".theme-card-btn");
     if (card) {
       var name = card.getAttribute("data-accent");
-      var applied = applyTheme(name, true);
+      var applied = applyTheme(name, true); currentTheme = applied; savedAccent = applied;
       menu.querySelectorAll(".theme-card-btn").forEach(function (c) {
         c.classList.toggle("active", c === card);
       });
@@ -525,5 +525,6 @@
     requestAnimationFrame(stepSplash);
   }
 })();
+
 
 
