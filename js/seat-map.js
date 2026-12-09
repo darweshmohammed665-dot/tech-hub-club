@@ -281,7 +281,7 @@
       var front = el("div", "hall-front");
 
       var screen = el("div", "hall-screen");
-      screen.appendChild(el("span", "screen-title", "شاشة العرض"));
+      screen.appendChild(el("span", "screen-title", eventData.title || "شاشة العرض"));
       screen.appendChild(el("span", "screen-reflection"));
       front.appendChild(screen);
 
@@ -386,4 +386,5 @@
     bindPreview();
   }
 })();
+
 
