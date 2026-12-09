@@ -2587,6 +2587,16 @@ html[data-theme="dark"] .skeleton-card::after{background:linear-gradient(105deg,
 .leg-avail{background:linear-gradient(180deg,#1ca3ba 65%,#1e242d 65%);border:1.5px solid #0d6e80}
 .leg-sel{background:var(--theme-gradient,var(--teal));border:1.5px solid #fff}
 .leg-taken{background:#dc2626;border:1.5px solid #f87171;color:#fff}
+
+/* Profile Page Polish: Avatar, Logout Button, and Modern File Upload */
+.profile-head .profile-avatar,.profile-avatar{width:76px!important;height:76px!important;border-radius:50%!important;background:rgba(255,255,255,.2)!important;backdrop-filter:blur(10px);border:3px solid rgba(255,255,255,.7)!important;color:#fff!important;font-size:1.9rem!important;font-weight:800!important;text-transform:uppercase;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 12px 28px rgba(0,0,0,.22)!important;overflow:hidden;flex-shrink:0}
+.profile-head .profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-head #logout-btn{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.45)!important;backdrop-filter:blur(8px)}
+.profile-head #logout-btn:hover{background:rgba(255,255,255,.28)!important;border-color:#fff!important}
+
+input[type="file"]{padding:10px 12px!important;border-radius:14px!important;border:1.5px dashed var(--border-strong)!important;background:var(--surface-soft)!important;color:var(--text-muted)!important;cursor:pointer;width:100%}
+input[type="file"]::file-selector-button{background:var(--theme-gradient,var(--teal));color:#fff;border:none;border-radius:999px;padding:8px 18px;margin-inline-end:12px;font-family:'Readex Pro',sans-serif;font-size:.84rem;font-weight:600;cursor:pointer;box-shadow:0 4px 12px var(--border-strong);transition:transform .15s ease,opacity .2s ease}
+input[type="file"]::file-selector-button:hover{transform:translateY(-1px);opacity:.94}
 @media (max-width:480px){.theater-seat{width:29px;height:28px;font-size:.7rem}.theater-seat.aisle-gap{margin-inline-end:10px}}
 html[data-accent] .hero-title .brand-highlight{background:var(--theme-gradient,linear-gradient(135deg,var(--teal),var(--yellow)));-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-accent] .hero-title .brand-highlight::after{background:var(--theme-gradient,linear-gradient(90deg,var(--teal),var(--yellow)))}
