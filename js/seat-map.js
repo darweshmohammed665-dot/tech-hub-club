@@ -69,8 +69,9 @@
           btn.classList.add("selected");
           window.THCSelectedSeat = btn.getAttribute("data-seat");
           document.getElementById("seat-choice").textContent = "مقعدك المختار: " + window.THCSelectedSeat;
-        });
-      });
+        }); var wanted = new URLSearchParams(location.search).get("seat"); if (wanted) { var pre = host.querySelector(".seat.free[data-seat=\"" + wanted + "\"]"); if (pre) pre.click(); }
+      }); var wanted = new URLSearchParams(location.search).get("seat"); if (wanted) { var pre = host.querySelector(".seat.free[data-seat=\"" + wanted + "\"]"); if (pre) pre.click(); }
     }
   };
 })();
+

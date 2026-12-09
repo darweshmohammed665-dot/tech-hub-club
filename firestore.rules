@@ -23,8 +23,8 @@ service cloud.firestore {
       allow update: if isAdmin()
         || (isOrganizer() && resource.data.createdBy == request.auth.uid)
         || (request.auth != null
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seatsTaken'])
-            && request.resource.data.seatsTaken == resource.data.get('seatsTaken', 0) + 1
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seatsTaken', 'takenSeats'])
+            && request.resource.data.seatsTaken == resource.data.get('seatsTaken', 0) + 1 && request.resource.data.takenSeats.size() == resource.data.get('takenSeats', []).size() + 1
             && (request.auth.token.email_verified == true
                 || ('email' in request.auth.token
                     && request.auth.token.email.matches('.*@phone\\.techhubclub\\.local'))));
@@ -93,4 +93,5 @@ service cloud.firestore {
     }
   }
 }
+
 

@@ -1,4 +1,4 @@
-// js/events.js — عرض الفعاليات + البحث + الفلاتر + التفاصيل (قراءة فقط)
+﻿// js/events.js — عرض الفعاليات + البحث + الفلاتر + التفاصيل (قراءة فقط)
 // بيشتغل في صفحتين: events.html و event-details.html
 import { db } from "./firebase-config.js";
 import {
@@ -207,12 +207,13 @@ async function initDetails() {
 
   if (ev.description) body.appendChild(el("p", "desc", ev.description));
 
-  const reg = el("a", "btn btn-yellow", "سجل في الفعالية");
+  const seatHost = el("section", "seat-map-box"); seatHost.id = "seat-map-host"; body.appendChild(seatHost); if (window.THCSeatMap) window.THCSeatMap.render(ev); const reg = el("a", "btn btn-yellow", "سجل في الفعالية واختار مقعدك");
   reg.href = "register-event.html?id=" + encodeURIComponent(ev.id);
-  body.appendChild(reg);
+  reg.addEventListener("click", () => { if (window.THCSelectedSeat) reg.href += "&seat=" + encodeURIComponent(window.THCSelectedSeat); }); body.appendChild(reg);
 
   box.appendChild(body);
 }
 
 if (document.getElementById("events-grid")) initList();
 else if (document.getElementById("event-details")) initDetails();
+

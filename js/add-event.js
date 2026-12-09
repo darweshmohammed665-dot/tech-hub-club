@@ -1,4 +1,4 @@
-// js/add-event.js — إضافة فعالية (شغل الأدمن والمنظم)
+﻿// js/add-event.js — إضافة فعالية (شغل الأدمن والمنظم)
 import { db, auth, ADMIN_EMAILS } from "./firebase-config.js";
 import {
   collection, addDoc, doc, getDoc, Timestamp, serverTimestamp
@@ -43,7 +43,7 @@ form.addEventListener("submit", async e => {
     description: String(data.get("description") || "").trim(),
     category: String(data.get("category") || "").trim(),
     location: String(data.get("location") || "").trim(),
-    seats: Number(data.get("seats")) || 0,
+    seats: 40, seatRows: 6, seatPerRow: 10, vipRows: 2, takenSeats: [],
     seatsTaken: 0,
     imageUrl: String(data.get("imageUrl") || "").trim(),
     featured: Boolean(form.elements.featured && form.elements.featured.checked),
@@ -68,3 +68,4 @@ form.addEventListener("submit", async e => {
     btn.disabled = false;
   }
 });
+

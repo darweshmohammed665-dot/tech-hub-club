@@ -70,7 +70,7 @@ async function loadEvent() {
       if (submitBtn) submitBtn.disabled = true;
       return;
     }
-    eventData = snap.data();
+    eventData = snap.data(); if (window.THCSeatMap) window.THCSeatMap.render(eventData);
     if (titleEl) titleEl.textContent = eventData.title || "";
     if (metaEl) metaEl.textContent = [formatDate(eventData.date), eventData.location].filter(Boolean).join(" - ");
     const seats = Number(eventData.seats) || 0;
@@ -121,7 +121,7 @@ if (form) {
     const phone = normalizePhone(document.getElementById("phone").value);
     const notes = document.getElementById("notes").value.trim(); const whatsapp = normalizePhone(document.getElementById("whatsapp").value);
 
-    let valid = true;
+    const seat = window.THCSelectedSeat || ""; if (!seat) { showMessage("اختار مقعدك من خريطة المقاعد الأول", "error"); return; } let valid = true;
     if (name.length < 3) { fieldError("name-error", "اكتب الاسم بالكامل (3 حروف على الأقل)"); valid = false; }
     if (!/^01[0-9]{9}$/.test(phone)) { fieldError("phone-error", "اكتب رقم موبايل مصري صحيح (01xxxxxxxxx)"); valid = false; }
     if (!/^01[0-9]{9}$/.test(whatsapp)) { fieldError("whatsapp-error", "اكتب رقم واتساب مصري صحيح (01xxxxxxxxx)"); valid = false; } if (!valid) return;
@@ -150,8 +150,8 @@ if (form) {
         const data = snap.data();
         const seats = Number(data.seats) || 0;
         const taken = Number(data.seatsTaken) || 0;
-        if (seats > 0 && taken >= seats) throw new Error("full");
-        tx.update(eventRef, { seatsTaken: taken + 1 });
+        if (seats > 0 && taken >= seats) throw new Error("full"); const takenSeats = Array.isArray(data.takenSeats) ? data.takenSeats : []; if (takenSeats.indexOf(seat) >= 0) throw new Error("seat-taken");
+        tx.update(eventRef, { seatsTaken: taken + 1, takenSeats: takenSeats.concat([seat]) });
         tx.set(regRef, {
           uid: currentUser.uid,
           eventId,
@@ -160,7 +160,7 @@ if (form) {
           eventLocation: data.location || "",
           name,
           phone,
-          notes,
+          notes, seat, whatsapp,
           email: currentUser.email || "",
           createdAt: serverTimestamp()
         });
@@ -173,7 +173,7 @@ if (form) {
       loadEvent();
     } catch (err) {
       if (submitBtn) submitBtn.disabled = false;
-      if (err && err.message === "full") { showMessage("المقاعد خلصت في الفعالية دي", "error"); loadEvent(); return; }
+      if (err && err.message === "seat-taken") { showMessage("المقعد ده اتحجز من طالب تاني — اختار مقعد غيره", "error"); loadEvent(); return; } if (err && err.message === "full") { showMessage("المقاعد خلصت في الفعالية دي", "error"); loadEvent(); return; }
       if (err && err.message === "not-found") { showMessage("الفعالية دي مش موجودة", "error"); return; }
       console.error(err);
       showMessage("حصل خطأ — اتأكد إنك مسجل دخول وإن قواعد Firestore المحدثة منشورة", "error");
@@ -182,4 +182,5 @@ if (form) {
 }
 
 loadEvent();
+
 
