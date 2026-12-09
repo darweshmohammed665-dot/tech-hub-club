@@ -183,10 +183,10 @@ if (form) {
       if (window.thcCelebrate) window.thcCelebrate("تم حجز مقعدك!", "سجّلناك في الفعالية بنجاح");
       function renderTheater(totalSeats, takenList, takenCount) {
   if (!theaterSection || !theaterGrid) return;
-  const count = totalSeats > 0 ? Math.min(totalSeats, 60) : 24;
+  const count = totalSeats > 0 ? Math.min(totalSeats, 80) : 30;
   theaterSection.hidden = false;
   theaterGrid.innerHTML = "";
-  const cols = 6;
+  const cols = 10; // 3 blocks: [3] | aisle | [4] | aisle | [3]
   const rows = Math.ceil(count / cols);
   const rowLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   let seatIndex = 0;
@@ -202,7 +202,8 @@ if (form) {
     for (let c = 1; c <= cols && seatIndex < count; c++) {
       seatIndex++;
       const seatId = (rowLetters[r] || String(r + 1)) + "-" + c;
-      const isTaken = takenList.includes(seatId) || (!takenList.length && seatIndex <= takenCount);
+      // Front row (r === 0) is always reserved in red, plus any booked seats
+      const isTaken = r === 0 || takenList.includes(seatId) || (!takenList.length && seatIndex <= takenCount);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "theater-seat" + (isTaken ? " is-taken" : "");
@@ -210,7 +211,6 @@ if (form) {
       btn.disabled = isTaken;
       btn.title = isTaken ? `المقعد ${seatId} محجوز` : `اختر المقعد ${seatId}`;
       btn.innerHTML = isTaken ? '<span class="seat-x">✕</span>' : `<span class="seat-num">${c}</span>`;
-      if (c === 3) btn.classList.add("aisle-gap");
       btn.addEventListener("click", () => {
         if (isTaken) return;
         theaterGrid.querySelectorAll(".theater-seat.is-selected").forEach((s) => s.classList.remove("is-selected"));
@@ -222,6 +222,14 @@ if (form) {
         }
       });
       rowEl.appendChild(btn);
+
+      // Add glowing aisle strip after seat 3 and seat 7 (creating 3 distinct blocks)
+      if (c === 3 || c === 7) {
+        const aisle = document.createElement("span");
+        aisle.className = "theater-aisle-strip";
+        aisle.setAttribute("aria-hidden", "true");
+        rowEl.appendChild(aisle);
+      }
     }
     theaterGrid.appendChild(rowEl);
   }
@@ -232,10 +240,10 @@ loadEvent();
       if (submitBtn) submitBtn.disabled = false;
       if (err && err.message === "full") { showMessage("المقاعد خلصت في الفعالية دي", "error"); function renderTheater(totalSeats, takenList, takenCount) {
   if (!theaterSection || !theaterGrid) return;
-  const count = totalSeats > 0 ? Math.min(totalSeats, 60) : 24;
+  const count = totalSeats > 0 ? Math.min(totalSeats, 80) : 30;
   theaterSection.hidden = false;
   theaterGrid.innerHTML = "";
-  const cols = 6;
+  const cols = 10; // 3 blocks: [3] | aisle | [4] | aisle | [3]
   const rows = Math.ceil(count / cols);
   const rowLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   let seatIndex = 0;
@@ -251,7 +259,8 @@ loadEvent();
     for (let c = 1; c <= cols && seatIndex < count; c++) {
       seatIndex++;
       const seatId = (rowLetters[r] || String(r + 1)) + "-" + c;
-      const isTaken = takenList.includes(seatId) || (!takenList.length && seatIndex <= takenCount);
+      // Front row (r === 0) is always reserved in red, plus any booked seats
+      const isTaken = r === 0 || takenList.includes(seatId) || (!takenList.length && seatIndex <= takenCount);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "theater-seat" + (isTaken ? " is-taken" : "");
@@ -259,7 +268,6 @@ loadEvent();
       btn.disabled = isTaken;
       btn.title = isTaken ? `المقعد ${seatId} محجوز` : `اختر المقعد ${seatId}`;
       btn.innerHTML = isTaken ? '<span class="seat-x">✕</span>' : `<span class="seat-num">${c}</span>`;
-      if (c === 3) btn.classList.add("aisle-gap");
       btn.addEventListener("click", () => {
         if (isTaken) return;
         theaterGrid.querySelectorAll(".theater-seat.is-selected").forEach((s) => s.classList.remove("is-selected"));
@@ -271,6 +279,14 @@ loadEvent();
         }
       });
       rowEl.appendChild(btn);
+
+      // Add glowing aisle strip after seat 3 and seat 7 (creating 3 distinct blocks)
+      if (c === 3 || c === 7) {
+        const aisle = document.createElement("span");
+        aisle.className = "theater-aisle-strip";
+        aisle.setAttribute("aria-hidden", "true");
+        rowEl.appendChild(aisle);
+      }
     }
     theaterGrid.appendChild(rowEl);
   }
@@ -286,10 +302,10 @@ loadEvent(); return; }
 
 function renderTheater(totalSeats, takenList, takenCount) {
   if (!theaterSection || !theaterGrid) return;
-  const count = totalSeats > 0 ? Math.min(totalSeats, 60) : 24;
+  const count = totalSeats > 0 ? Math.min(totalSeats, 80) : 30;
   theaterSection.hidden = false;
   theaterGrid.innerHTML = "";
-  const cols = 6;
+  const cols = 10; // 3 blocks: [3] | aisle | [4] | aisle | [3]
   const rows = Math.ceil(count / cols);
   const rowLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   let seatIndex = 0;
@@ -305,7 +321,8 @@ function renderTheater(totalSeats, takenList, takenCount) {
     for (let c = 1; c <= cols && seatIndex < count; c++) {
       seatIndex++;
       const seatId = (rowLetters[r] || String(r + 1)) + "-" + c;
-      const isTaken = takenList.includes(seatId) || (!takenList.length && seatIndex <= takenCount);
+      // Front row (r === 0) is always reserved in red, plus any booked seats
+      const isTaken = r === 0 || takenList.includes(seatId) || (!takenList.length && seatIndex <= takenCount);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "theater-seat" + (isTaken ? " is-taken" : "");
@@ -313,7 +330,6 @@ function renderTheater(totalSeats, takenList, takenCount) {
       btn.disabled = isTaken;
       btn.title = isTaken ? `المقعد ${seatId} محجوز` : `اختر المقعد ${seatId}`;
       btn.innerHTML = isTaken ? '<span class="seat-x">✕</span>' : `<span class="seat-num">${c}</span>`;
-      if (c === 3) btn.classList.add("aisle-gap");
       btn.addEventListener("click", () => {
         if (isTaken) return;
         theaterGrid.querySelectorAll(".theater-seat.is-selected").forEach((s) => s.classList.remove("is-selected"));
@@ -325,6 +341,14 @@ function renderTheater(totalSeats, takenList, takenCount) {
         }
       });
       rowEl.appendChild(btn);
+
+      // Add glowing aisle strip after seat 3 and seat 7 (creating 3 distinct blocks)
+      if (c === 3 || c === 7) {
+        const aisle = document.createElement("span");
+        aisle.className = "theater-aisle-strip";
+        aisle.setAttribute("aria-hidden", "true");
+        rowEl.appendChild(aisle);
+      }
     }
     theaterGrid.appendChild(rowEl);
   }
