@@ -351,6 +351,7 @@
           }
 
           row.appendChild(seat);
+          if (c === Math.floor(cols * 0.3) || c === Math.floor(cols * 0.7)) { row.appendChild(el('span', 'seat-aisle')); }
         }
 
         row.appendChild(el("span", "row-label", letter));
@@ -385,3 +386,4 @@
     bindPreview();
   }
 })();
+
