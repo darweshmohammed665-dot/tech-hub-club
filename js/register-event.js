@@ -1,4 +1,4 @@
-// js/register-event.js — تسجيل طالب في فعالية (صفحة مروان + ربط Firebase بتاع درويش)
+﻿// js/register-event.js — تسجيل طالب في فعالية (صفحة مروان + ربط Firebase بتاع درويش)
 // بيقرأ رقم الفعالية من الرابط: register-event.html?id=EVENT_ID
 // بيملأ اسم الفعالية وتاريخها ومكانها والمقاعد المتبقية، وبيتحقق من الاسم ورقم الموبايل،
 // وبيمنع التسجيل مرتين، وبيحجز مقعد واحد بمعاملة (Transaction) على عدّاد seatsTaken
@@ -119,12 +119,12 @@ if (form) {
 
     const name = document.getElementById("name").value.trim();
     const phone = normalizePhone(document.getElementById("phone").value);
-    const notes = document.getElementById("notes").value.trim();
+    const notes = document.getElementById("notes").value.trim(); const whatsapp = normalizePhone(document.getElementById("whatsapp").value);
 
     let valid = true;
     if (name.length < 3) { fieldError("name-error", "اكتب الاسم بالكامل (3 حروف على الأقل)"); valid = false; }
     if (!/^01[0-9]{9}$/.test(phone)) { fieldError("phone-error", "اكتب رقم موبايل مصري صحيح (01xxxxxxxxx)"); valid = false; }
-    if (!valid) return;
+    if (!/^01[0-9]{9}$/.test(whatsapp)) { fieldError("whatsapp-error", "اكتب رقم واتساب مصري صحيح (01xxxxxxxxx)"); valid = false; } if (!valid) return;
 
     try {
       if (submitBtn) submitBtn.disabled = true;
@@ -182,3 +182,4 @@ if (form) {
 }
 
 loadEvent();
+
