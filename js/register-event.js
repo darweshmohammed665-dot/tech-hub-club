@@ -1,4 +1,4 @@
-﻿// js/register-event.js — تسجيل طالب في فعالية (صفحة مروان + ربط Firebase بتاع درويش)
+// js/register-event.js — تسجيل طالب في فعالية (صفحة مروان + ربط Firebase بتاع درويش)
 // بيقرأ رقم الفعالية من الرابط: register-event.html?id=EVENT_ID
 // بيملأ اسم الفعالية وتاريخها ومكانها والمقاعد المتبقية، وبيتحقق من الاسم ورقم الموبايل،
 // وبيمنع التسجيل مرتين، وبيحجز مقعد واحد بمعاملة (Transaction) على عدّاد seatsTaken
@@ -16,6 +16,10 @@ const message = document.getElementById("message");
 const titleEl = document.getElementById("event-title");
 const metaEl = document.getElementById("event-meta");
 const seatsEl = document.getElementById("event-seats");
+const theaterSection = document.getElementById("theater-section");
+const theaterGrid = document.getElementById("theater-seats-grid");
+const selectedSeatBadge = document.getElementById("selected-seat-badge");
+let selectedSeat = "";
 const submitBtn = document.getElementById("submit-btn");
 const successBox = document.getElementById("success-box");
 const eventId = new URLSearchParams(location.search).get("id");
@@ -70,7 +74,7 @@ async function loadEvent() {
       if (submitBtn) submitBtn.disabled = true;
       return;
     }
-    eventData = snap.data(); if (window.THCSeatMap) window.THCSeatMap.render(eventData);
+    eventData = snap.data();
     if (titleEl) titleEl.textContent = eventData.title || "";
     if (metaEl) metaEl.textContent = [formatDate(eventData.date), eventData.location].filter(Boolean).join(" - ");
     const seats = Number(eventData.seats) || 0;
@@ -81,6 +85,7 @@ async function loadEvent() {
         : "";
     }
     if (seats > 0 && taken >= seats && submitBtn) submitBtn.disabled = true;
+    renderTheater(seats, Array.isArray(eventData.takenSeats) ? eventData.takenSeats : [], taken);
   } catch (err) {
     console.error(err);
     showMessage("حصل خطأ وإحنا بنجيب بيانات الفعالية — افتح F12 ثم Console وابعت صورة الخطأ", "error");
@@ -119,12 +124,12 @@ if (form) {
 
     const name = document.getElementById("name").value.trim();
     const phone = normalizePhone(document.getElementById("phone").value);
-    const notes = document.getElementById("notes").value.trim(); const whatsapp = normalizePhone(document.getElementById("whatsapp").value);
+    const notes = document.getElementById("notes").value.trim();
 
-    const seat = window.THCSelectedSeat || ""; if (!seat) { showMessage("اختار مقعدك من خريطة المقاعد الأول", "error"); return; } let valid = true;
+    let valid = true;
     if (name.length < 3) { fieldError("name-error", "اكتب الاسم بالكامل (3 حروف على الأقل)"); valid = false; }
     if (!/^01[0-9]{9}$/.test(phone)) { fieldError("phone-error", "اكتب رقم موبايل مصري صحيح (01xxxxxxxxx)"); valid = false; }
-    if (!/^01[0-9]{9}$/.test(whatsapp)) { fieldError("whatsapp-error", "اكتب رقم واتساب مصري صحيح (01xxxxxxxxx)"); valid = false; } if (!valid) return;
+    if (!valid) return;
 
     try {
       if (submitBtn) submitBtn.disabled = true;
@@ -150,8 +155,13 @@ if (form) {
         const data = snap.data();
         const seats = Number(data.seats) || 0;
         const taken = Number(data.seatsTaken) || 0;
-        if (seats > 0 && taken >= seats) throw new Error("full"); const takenSeats = Array.isArray(data.takenSeats) ? data.takenSeats : []; if (takenSeats.indexOf(seat) >= 0) throw new Error("seat-taken");
-        tx.update(eventRef, { seatsTaken: taken + 1, takenSeats: takenSeats.concat([seat]) });
+        if (seats > 0 && taken >= seats) throw new Error("full");
+        const updatePayload = { seatsTaken: taken + 1 };
+        if (selectedSeat) {
+          const prevList = Array.isArray(data.takenSeats) ? data.takenSeats : [];
+          if (!prevList.includes(selectedSeat)) updatePayload.takenSeats = [...prevList, selectedSeat];
+        }
+        tx.update(eventRef, updatePayload);
         tx.set(regRef, {
           uid: currentUser.uid,
           eventId,
@@ -160,7 +170,8 @@ if (form) {
           eventLocation: data.location || "",
           name,
           phone,
-          notes, seat, whatsapp,
+          notes,
+          seatNumber: selectedSeat || null,
           email: currentUser.email || "",
           createdAt: serverTimestamp()
         });
@@ -170,10 +181,102 @@ if (form) {
       form.hidden = true;
       if (successBox) successBox.hidden = false;
       if (window.thcCelebrate) window.thcCelebrate("تم حجز مقعدك!", "سجّلناك في الفعالية بنجاح");
-      loadEvent();
+      function renderTheater(totalSeats, takenList, takenCount) {
+  if (!theaterSection || !theaterGrid) return;
+  const count = totalSeats > 0 ? Math.min(totalSeats, 60) : 24;
+  theaterSection.hidden = false;
+  theaterGrid.innerHTML = "";
+  const cols = 6;
+  const rows = Math.ceil(count / cols);
+  const rowLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let seatIndex = 0;
+
+  for (let r = 0; r < rows; r++) {
+    const rowEl = document.createElement("div");
+    rowEl.className = "theater-row";
+    const rowLabel = document.createElement("span");
+    rowLabel.className = "theater-row-label";
+    rowLabel.textContent = rowLetters[r] || String(r + 1);
+    rowEl.appendChild(rowLabel);
+
+    for (let c = 1; c <= cols && seatIndex < count; c++) {
+      seatIndex++;
+      const seatId = (rowLetters[r] || String(r + 1)) + "-" + c;
+      const isTaken = takenList.includes(seatId) || (!takenList.length && seatIndex <= takenCount);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "theater-seat" + (isTaken ? " is-taken" : "");
+      btn.dataset.seat = seatId;
+      btn.disabled = isTaken;
+      btn.title = isTaken ? `المقعد ${seatId} محجوز` : `اختر المقعد ${seatId}`;
+      btn.innerHTML = isTaken ? '<span class="seat-x">✕</span>' : `<span class="seat-num">${c}</span>`;
+      if (c === 3) btn.classList.add("aisle-gap");
+      btn.addEventListener("click", () => {
+        if (isTaken) return;
+        theaterGrid.querySelectorAll(".theater-seat.is-selected").forEach((s) => s.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+        selectedSeat = seatId;
+        if (selectedSeatBadge) {
+          selectedSeatBadge.textContent = "المقعد المختار: " + seatId;
+          selectedSeatBadge.classList.add("has-seat");
+        }
+      });
+      rowEl.appendChild(btn);
+    }
+    theaterGrid.appendChild(rowEl);
+  }
+}
+
+loadEvent();
     } catch (err) {
       if (submitBtn) submitBtn.disabled = false;
-      if (err && err.message === "seat-taken") { showMessage("المقعد ده اتحجز من طالب تاني — اختار مقعد غيره", "error"); loadEvent(); return; } if (err && err.message === "full") { showMessage("المقاعد خلصت في الفعالية دي", "error"); loadEvent(); return; }
+      if (err && err.message === "full") { showMessage("المقاعد خلصت في الفعالية دي", "error"); function renderTheater(totalSeats, takenList, takenCount) {
+  if (!theaterSection || !theaterGrid) return;
+  const count = totalSeats > 0 ? Math.min(totalSeats, 60) : 24;
+  theaterSection.hidden = false;
+  theaterGrid.innerHTML = "";
+  const cols = 6;
+  const rows = Math.ceil(count / cols);
+  const rowLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let seatIndex = 0;
+
+  for (let r = 0; r < rows; r++) {
+    const rowEl = document.createElement("div");
+    rowEl.className = "theater-row";
+    const rowLabel = document.createElement("span");
+    rowLabel.className = "theater-row-label";
+    rowLabel.textContent = rowLetters[r] || String(r + 1);
+    rowEl.appendChild(rowLabel);
+
+    for (let c = 1; c <= cols && seatIndex < count; c++) {
+      seatIndex++;
+      const seatId = (rowLetters[r] || String(r + 1)) + "-" + c;
+      const isTaken = takenList.includes(seatId) || (!takenList.length && seatIndex <= takenCount);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "theater-seat" + (isTaken ? " is-taken" : "");
+      btn.dataset.seat = seatId;
+      btn.disabled = isTaken;
+      btn.title = isTaken ? `المقعد ${seatId} محجوز` : `اختر المقعد ${seatId}`;
+      btn.innerHTML = isTaken ? '<span class="seat-x">✕</span>' : `<span class="seat-num">${c}</span>`;
+      if (c === 3) btn.classList.add("aisle-gap");
+      btn.addEventListener("click", () => {
+        if (isTaken) return;
+        theaterGrid.querySelectorAll(".theater-seat.is-selected").forEach((s) => s.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+        selectedSeat = seatId;
+        if (selectedSeatBadge) {
+          selectedSeatBadge.textContent = "المقعد المختار: " + seatId;
+          selectedSeatBadge.classList.add("has-seat");
+        }
+      });
+      rowEl.appendChild(btn);
+    }
+    theaterGrid.appendChild(rowEl);
+  }
+}
+
+loadEvent(); return; }
       if (err && err.message === "not-found") { showMessage("الفعالية دي مش موجودة", "error"); return; }
       console.error(err);
       showMessage("حصل خطأ — اتأكد إنك مسجل دخول وإن قواعد Firestore المحدثة منشورة", "error");
@@ -181,6 +284,50 @@ if (form) {
   });
 }
 
+function renderTheater(totalSeats, takenList, takenCount) {
+  if (!theaterSection || !theaterGrid) return;
+  const count = totalSeats > 0 ? Math.min(totalSeats, 60) : 24;
+  theaterSection.hidden = false;
+  theaterGrid.innerHTML = "";
+  const cols = 6;
+  const rows = Math.ceil(count / cols);
+  const rowLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let seatIndex = 0;
+
+  for (let r = 0; r < rows; r++) {
+    const rowEl = document.createElement("div");
+    rowEl.className = "theater-row";
+    const rowLabel = document.createElement("span");
+    rowLabel.className = "theater-row-label";
+    rowLabel.textContent = rowLetters[r] || String(r + 1);
+    rowEl.appendChild(rowLabel);
+
+    for (let c = 1; c <= cols && seatIndex < count; c++) {
+      seatIndex++;
+      const seatId = (rowLetters[r] || String(r + 1)) + "-" + c;
+      const isTaken = takenList.includes(seatId) || (!takenList.length && seatIndex <= takenCount);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "theater-seat" + (isTaken ? " is-taken" : "");
+      btn.dataset.seat = seatId;
+      btn.disabled = isTaken;
+      btn.title = isTaken ? `المقعد ${seatId} محجوز` : `اختر المقعد ${seatId}`;
+      btn.innerHTML = isTaken ? '<span class="seat-x">✕</span>' : `<span class="seat-num">${c}</span>`;
+      if (c === 3) btn.classList.add("aisle-gap");
+      btn.addEventListener("click", () => {
+        if (isTaken) return;
+        theaterGrid.querySelectorAll(".theater-seat.is-selected").forEach((s) => s.classList.remove("is-selected"));
+        btn.classList.add("is-selected");
+        selectedSeat = seatId;
+        if (selectedSeatBadge) {
+          selectedSeatBadge.textContent = "المقعد المختار: " + seatId;
+          selectedSeatBadge.classList.add("has-seat");
+        }
+      });
+      rowEl.appendChild(btn);
+    }
+    theaterGrid.appendChild(rowEl);
+  }
+}
+
 loadEvent();
-
-

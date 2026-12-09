@@ -1,4 +1,4 @@
-﻿// js/main.js — إعدادات عامة للموقع (Tech Hub Club)
+// js/main.js — إعدادات عامة للموقع (Tech Hub Club)
 // الوضع الليلي/النهاري + قائمة الموبايل + أنيميشن الظهور مع السكرول
 (function () {
   const root = document.documentElement;
@@ -163,7 +163,8 @@
     return found.id;
   }
 
-  var savedAccent = localStorage.getItem(THEME_KEY) || "teal"; var currentTheme = savedAccent; applyTheme(savedAccent, false);
+  var savedAccent = localStorage.getItem(THEME_KEY) || "teal";
+  applyTheme(savedAccent, false);
 
   var actions = document.querySelector(".header-actions");
   if (!actions || document.querySelector(".accent-picker")) return;
@@ -227,7 +228,7 @@
     var card = e.target.closest(".theme-card-btn");
     if (card) {
       var name = card.getAttribute("data-accent");
-      var applied = applyTheme(name, true); currentTheme = applied; savedAccent = applied;
+      var applied = applyTheme(name, true);
       menu.querySelectorAll(".theme-card-btn").forEach(function (c) {
         c.classList.toggle("active", c === card);
       });
@@ -243,6 +244,7 @@
 
     var patDot = e.target.closest(".pattern-dot");
     if (patDot) {
+      var currentTheme = localStorage.getItem(THEME_KEY) || "teal";
       var patId = patDot.getAttribute("data-pattern-id");
       var patVal = patId === "auto" ? "auto" : patDot.getAttribute("data-pattern");
       if (patVal === "auto") {
@@ -451,25 +453,37 @@
     });
   }
 
-  // 7. Creative 5-Second Orbital Boot Splash Screen (Once per session, with Skip)
+  // 0. Browser Tab Favicon (Logo next to site title in browser tab)
+  if (!document.querySelector('link[rel*="icon"]')) {
+    var fav = document.createElement("link");
+    fav.rel = "icon";
+    fav.type = "image/png";
+    fav.href = "assets/club-logo.png";
+    document.head.appendChild(fav);
+  }
+
+  // 7. Creative 5-Second Orbital + Particle Constellation Splash Screen (Once per session, with Skip)
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reducedMotion && !sessionStorage.getItem("thc_splashed")) {
     sessionStorage.setItem("thc_splashed", "1");
     var splash = document.createElement("div");
     splash.className = "thc-splash";
     splash.innerHTML =
-      '<div class="thc-splash-grid"></div>' +
+      '<canvas class="thc-splash-canvas" id="thcSplashCanvas"></canvas>' +
       '<div class="thc-splash-aurora"></div>' +
       '<button type="button" class="thc-splash-skip">تخطي ↵</button>' +
       '<div class="thc-splash-inner">' +
+        '<span class="thc-hud thc-hud-tl"></span><span class="thc-hud thc-hud-tr"></span>' +
+        '<span class="thc-hud thc-hud-bl"></span><span class="thc-hud thc-hud-br"></span>' +
         '<div class="thc-splash-stage">' +
           '<span class="thc-pulse-wave"></span>' +
           '<span class="thc-pulse-wave thc-pulse-wave-2"></span>' +
           '<span class="thc-orbit thc-orbit-1"><span class="thc-sat"></span></span>' +
           '<span class="thc-orbit thc-orbit-2"><span class="thc-sat"></span></span>' +
           '<span class="thc-orbit thc-orbit-3"></span>' +
-          '<span class="thc-splash-logo-bg"><img src="assets/club-logo.png" alt="Tech Hub Club"></span>' +
+          '<span class="thc-splash-logo-bg"><img src="assets/club-logo.png" alt="Tech Hub Club"><span class="thc-holo-scan"></span></span>' +
         '</div>' +
+        '<div class="thc-splash-badge">UNIVERSITY TECH COMMUNITY</div>' +
         '<div class="thc-splash-title brand-en">Tech Hub Club</div>' +
         '<div class="thc-splash-status" id="thcSplashStatus">تهيئة بيئة النادي الرقمية...</div>' +
         '<div class="thc-splash-progress-wrap">' +
@@ -478,6 +492,39 @@
         '</div>' +
       '</div>';
     document.body.appendChild(splash);
+
+    // Interactive Neural/Circuit Constellation Canvas
+    var canvas = document.getElementById("thcSplashCanvas");
+    var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+    var cs = getComputedStyle(document.documentElement);
+    var c1 = (cs.getPropertyValue("--teal") || "#0E7C86").trim();
+    var c2 = (cs.getPropertyValue("--yellow") || "#f5bc35").trim();
+    var pts = [];
+    var pointer = { x: -999, y: -999 };
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    if (ctx) {
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      splash.addEventListener("mousemove", function (e) { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+      splash.addEventListener("touchmove", function (e) {
+        if (e.touches[0]) { pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; }
+      }, { passive: true });
+      var count = window.innerWidth < 640 ? 28 : 48;
+      for (var k = 0; k < count; k++) {
+        pts.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: (Math.random() - 0.5) * 0.9,
+          r: Math.random() * 2.2 + 1.2,
+          alt: k % 2 === 0
+        });
+      }
+    }
 
     var stages = [
       [0, "تهيئة بيئة النادي الرقمية..."],
@@ -493,6 +540,7 @@
     function closeSplash() {
       if (closed) return;
       closed = true;
+      window.removeEventListener("resize", resizeCanvas);
       splash.classList.add("thc-splash-hide");
       setTimeout(function () { splash.remove(); }, 700);
     }
@@ -503,15 +551,56 @@
     var startT = performance.now();
     function stepSplash(now) {
       if (closed) return;
+      if (ctx && canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = 0; i < pts.length; i++) {
+          var a = pts[i];
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+          if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fillStyle = a.alt ? c1 : c2;
+          ctx.globalAlpha = 0.75;
+          ctx.fill();
+          for (var j = i + 1; j < pts.length; j++) {
+            var b = pts[j];
+            var dx = a.x - b.x, dy = a.y - b.y;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 125) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = c1;
+              ctx.globalAlpha = (1 - dist / 125) * 0.35;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+          var pdx = a.x - pointer.x, pdy = a.y - pointer.y;
+          var pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+          if (pdist < 150) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = c2;
+            ctx.globalAlpha = (1 - pdist / 150) * 0.55;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
       var p = Math.min(1, (now - startT) / totalMs);
       var eased = 1 - Math.pow(1 - p, 2.2);
       var pct = Math.round(eased * 100);
       if (fillEl) fillEl.style.width = pct + "%";
       if (pctEl) pctEl.textContent = pct + "%";
-      for (var i = stages.length - 1; i >= 0; i--) {
-        if (pct >= stages[i][0]) {
-          if (statusEl && statusEl.textContent !== stages[i][1]) {
-            statusEl.textContent = stages[i][1];
+      for (var s = stages.length - 1; s >= 0; s--) {
+        if (pct >= stages[s][0]) {
+          if (statusEl && statusEl.textContent !== stages[s][1]) {
+            statusEl.textContent = stages[s][1];
           }
           break;
         }
@@ -525,6 +614,3 @@
     requestAnimationFrame(stepSplash);
   }
 })();
-
-
-
