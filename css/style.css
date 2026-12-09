@@ -2718,3 +2718,5 @@ html[data-accent="silver-chrome"][data-theme="dark"]{--bg:#0E1116;--surface:#181
 .side-aisle{display:none!important}.hall-back .door{display:none!important}
 
 .seat-aisle{width:48px!important;flex:0 0 48px!important;background:repeating-linear-gradient(180deg,rgba(0,0,0,.08) 0 30px,rgba(255,255,255,.5) 30px 33px);border-radius:10px;align-self:stretch}@media(max-width:780px){.seat-aisle{width:26px!important;flex-basis:26px!important}}
+
+.seat-aisle{width:48px!important;flex:0 0 48px!important;background:repeating-linear-gradient(180deg,rgba(0,0,0,.08) 0 30px,rgba(255,255,255,.5) 30px 33px);border-radius:10px;align-self:stretch}@media(max-width:780px){.seat-aisle{width:26px!important;flex-basis:26px!important}}
