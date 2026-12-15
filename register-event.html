@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>التسجيل في فعالية | Tech Hub Club</title>
   <script>(function(){try{var t=localStorage.getItem("thc_theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();</script><link rel="stylesheet" href="css/style.css?v=52">
-  <link rel="stylesheet" href="css/seatmap.css?v=12">
 </head>
 <body>
 <header class="site-header">
@@ -57,30 +56,13 @@
     </div>
 
     <div class="field">
+      <label for="whatsapp">رقم الواتساب</label>
+      <input id="whatsapp" name="whatsapp" type="tel" dir="ltr" placeholder="01XXXXXXXXX">
+      <small class="field-error" id="whatsapp-error"></small>
+    </div>
+    <div class="field">
       <label for="notes">ملاحظات (اختياري)</label>
       <textarea id="notes" name="notes" rows="3" placeholder="أي أسئلة أو متطلبات قبل الحضور..."></textarea>
-    </div>
-
-    <div id="theater-section" class="theater-section" hidden>
-      <div class="theater-header">
-        <label>اختر مقعدك داخل المسرح</label>
-        <span id="selected-seat-badge" class="selected-seat-badge">لم يتم اختيار مقعد</span>
-      </div>
-      <div class="theater-hall">
-        <div class="theater-stage-wrap">
-          <div class="stage-spotlight stage-spot-left"></div>
-          <div class="stage-spotlight stage-spot-right"></div>
-          <div class="theater-stage">
-            <span>المسرح الرئيسي • Tech Hub Stage</span>
-          </div>
-        </div>
-        <div id="theater-seats-grid" class="theater-seats-grid" role="group" aria-label="خريطة مقاعد المسرح"></div>
-        <div class="theater-legend">
-          <span><i class="leg-box leg-avail"></i> متاح</span>
-          <span><i class="leg-box leg-sel"></i> مقعدك المختار</span>
-          <span><i class="leg-box leg-taken">✕</i> محجوز</span>
-        </div>
-      </div>
     </div>
 
     <div class="hero-btns">
@@ -91,7 +73,7 @@
 
   <section id="success-box" class="info-card" hidden>
     <h2>تم التسجيل بنجاح</h2>
-    <p class="muted">مكانك اتحجز في الفعالية وتقدر تتابعه من بروفايلك في أي وقت.</p>
+    <p class="muted">تسجيلك اتأكد في الفعالية وتقدر تتابعه من بروفايلك في أي وقت.</p>
     <div class="hero-btns">
       <a href="profile.html" class="btn btn-teal">روح للبروفايل</a>
       <a href="events.html" class="btn btn-outline">رجوع للفعاليات</a>

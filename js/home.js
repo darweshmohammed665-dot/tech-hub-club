@@ -1,4 +1,4 @@
-// js/home.js — منطق الصفحة الرئيسية: البحث السريع + الفعاليات المميزة + آخر الأخبار من Firestore
+﻿// js/home.js — منطق الصفحة الرئيسية: البحث السريع + الفعاليات المميزة + آخر الأخبار من Firestore
 import { db } from "./firebase-config.js";
 import {
   collection, getDocs, query, orderBy, limit
@@ -83,7 +83,7 @@ async function loadHomeEvents() {
 
       if (ev.seats != null) {
         const left = Math.max(0, Number(ev.seats) - Number(ev.seatsTaken || 0));
-        body.appendChild(el("p", "meta", left > 0 ? `متاح ${left} مقعد` : "مكتمل العدد"));
+        body.appendChild(el("p", "meta", left > 0 ? `متاح ${left} مكان` : "مكتمل العدد"));
       }
 
       const btn = el("a", ev.featured ? "btn btn-yellow btn-small" : "btn btn-teal btn-small", ev.featured ? "سجل دلوقتي" : "التفاصيل");

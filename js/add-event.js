@@ -43,7 +43,7 @@ form.addEventListener("submit", async e => {
     description: String(data.get("description") || "").trim(),
     category: String(data.get("category") || "").trim(),
     location: String(data.get("location") || "").trim(),
-    seats: 40, seatRows: 6, seatPerRow: 10, vipRows: 2, takenSeats: [],
+    seats: Math.max(1, Number(data.get("seats")) || 30),
     seatsTaken: 0,
     imageUrl: String(data.get("imageUrl") || "").trim(),
     featured: Boolean(form.elements.featured && form.elements.featured.checked),
@@ -54,7 +54,7 @@ form.addEventListener("submit", async e => {
   if (event.title.length < 3) { msg.textContent = "اكتب عنوان فعالية واضح (3 حروف على الأقل)"; return; }
   if (!event.category) { msg.textContent = "اختر تصنيف الفعالية"; return; }
   if (!event.date) { msg.textContent = "اختر تاريخ الفعالية"; return; }
-  if (event.seats < 1) { msg.textContent = "عدد المقاعد لازم يبقى 1 على الأقل"; return; }
+  if (event.seats < 1) { msg.textContent = "سعة الفعالية لازم تبقى 1 على الأقل"; return; }
   try {
     btn.disabled = true;
     msg.textContent = "بنضيف الفعالية...";

@@ -101,7 +101,7 @@ function eventCard(ev) {
   const seatsInfo = remainingSeats(ev);
   if (seatsInfo) {
     body.appendChild(el("p", "meta", seatsInfo.left > 0
-      ? `متاح ${seatsInfo.left} مقعد`
+      ? `متاح ${seatsInfo.left} مكان`
       : "مكتمل العدد"));
   }
 
@@ -207,9 +207,9 @@ async function initDetails() {
 
   if (ev.description) body.appendChild(el("p", "desc", ev.description));
 
-  const seatHost = el("section", "seat-map-box"); seatHost.id = "seat-map-host"; body.appendChild(seatHost); if (window.THCSeatMap) window.THCSeatMap.render(ev); const reg = el("a", "btn btn-yellow", "سجل في الفعالية واختار مقعدك");
+  const reg = el("a", "btn btn-yellow", "سجل في الفعالية");
   reg.href = "register-event.html?id=" + encodeURIComponent(ev.id);
-  reg.addEventListener("click", () => { if (window.THCSelectedSeat) reg.href += "&seat=" + encodeURIComponent(window.THCSelectedSeat); }); body.appendChild(reg);
+  body.appendChild(reg);
 
   box.appendChild(body);
 }
